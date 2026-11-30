@@ -6,7 +6,7 @@ import Reveal from "@/components/motion/Reveal";
 import MeshBackdrop from "@/components/motion/MeshBackdrop";
 import HeroOrb from "@/components/spine/HeroOrb";
 
-const CHIP_KEYS = ["cravit", "cost", "markets", "cv"] as const;
+const CHIP_KEYS = ["oakland", "cravit", "cost", "markets", "cv"] as const;
 
 export default async function Hero({ locale }: { locale: string }) {
   const t = await getTranslations({ locale, namespace: "hero" });
@@ -46,7 +46,9 @@ export default async function Hero({ locale }: { locale: string }) {
         </Reveal>
 
         <Reveal delay={180}>
-          <p className="mt-4 max-w-[var(--measure)] text-lg text-fg sm:text-2xl">{profile.headline}</p>
+          <p className="mt-4 max-w-[var(--measure)] text-lg text-fg sm:text-2xl">
+            {profile.headline}
+          </p>
         </Reveal>
 
         {profile.subheadline ? (

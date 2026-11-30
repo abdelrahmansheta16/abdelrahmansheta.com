@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "عبد الرحمن شيتا",
-    "homeTitle": "عبد الرحمن شيتا — AI engineer",
-    "homeDescription": "AI engineer من القاهرة. اتكلم مع نسخة AI مني بصوتي أنا، بالمصري أو بالإنجليزي.",
+    "homeTitle": "عبد الرحمن شيتا — Forward-Deployed GTM & Applied AI Engineer",
+    "homeDescription": "Forward-Deployed GTM Engineer في Oakland (شريك Odoo الذهبي) ومهندس AI وBackend. اتكلم مع نسخة AI مني بصوتي أنا، بالمصري أو بالإنجليزي.",
     "cvTitle": "السي في",
     "cvDescription": "الـ CV بتاع عبد الرحمن شيتا بالكامل: الشغل، المشاريع، المهارات والدراسة.",
     "privacyTitle": "الخصوصية",
@@ -29,6 +29,10 @@
     "type": "اكتب بدل الكلام",
     "chipsLabel": "أسئلة جاهزة",
     "chips": {
+      "oakland": {
+        "label": "بتعمل إيه في Oakland؟",
+        "prompt": "بتعمل إيه في Oakland؟"
+      },
       "cravit": {
         "label": "عملت إيه في Cravit؟",
         "prompt": "عملت إيه في Cravit؟"
@@ -210,7 +214,7 @@
     "builtWith": "اتعمل في القاهرة."
   },
   "og": {
-    "tagline": "AI engineer — voice agents وretrieval وinference بتكلفة محدودة",
+    "tagline": "Forward-Deployed GTM في Oakland · Applied AI وFastAPI وMulti-Agent MCP",
     "cta": "اتكلم مع نسخة AI مني"
   },
   "fab": {

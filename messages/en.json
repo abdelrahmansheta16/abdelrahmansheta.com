@@ -1,8 +1,8 @@
 {
   "meta": {
     "siteName": "Abdelrahman Sheta",
-    "homeTitle": "Abdelrahman Sheta — AI engineer",
-    "homeDescription": "AI engineer in Cairo. Talk to an AI version of me in my own cloned voice, in English or Egyptian Arabic.",
+    "homeTitle": "Abdelrahman Sheta — Forward-Deployed GTM & Applied AI Engineer",
+    "homeDescription": "Forward-Deployed GTM Engineer at Oakland (Odoo Gold Partner) & Applied AI / Backend Engineer. Talk to an AI version of me in my own cloned voice, in English or Egyptian Arabic.",
     "cvTitle": "CV",
     "cvDescription": "The full CV of Abdelrahman Sheta: roles, projects, skills and education.",
     "privacyTitle": "Privacy",
@@ -29,6 +29,10 @@
     "type": "Type instead",
     "chipsLabel": "Suggested questions",
     "chips": {
+      "oakland": {
+        "label": "What do you do at Oakland?",
+        "prompt": "What do you do at Oakland?"
+      },
       "cravit": {
         "label": "What did you build at Cravit?",
         "prompt": "What did you build at Cravit?"
@@ -210,7 +214,7 @@
     "builtWith": "Built in Cairo."
   },
   "og": {
-    "tagline": "AI engineer — voice agents, retrieval, cost-bounded inference",
+    "tagline": "Forward-Deployed GTM @ Oakland (Odoo Gold Partner) · Applied AI, FastAPI & Multi-Agent MCP",
     "cta": "Talk to an AI version of me"
   },
   "fab": {
