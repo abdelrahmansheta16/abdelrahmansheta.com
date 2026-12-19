@@ -76,7 +76,10 @@ export function providers(): ProviderAdapter | null {
       model: process.env.LLM_FALLBACK_MODEL,
     });
   } else if (anthropicKey !== "") {
-    fallback = createAnthropicProvider({ apiKey: anthropicKey, model: process.env.ANTHROPIC_MODEL });
+    fallback = createAnthropicProvider({
+      apiKey: anthropicKey,
+      model: process.env.ANTHROPIC_MODEL,
+    });
   }
 
   if (primary !== null && fallback !== null) providerCache = withFailover(primary, fallback);

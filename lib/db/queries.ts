@@ -32,7 +32,9 @@ const SESSION_COLUMNS =
   "message_left, guard_hits, reserved_seconds, duration_secs, flags";
 
 function utcDayStartIso(now: Date = new Date()): string {
-  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())).toISOString();
+  return new Date(
+    Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()),
+  ).toISOString();
 }
 
 /** Start of the current UTC month, as an ISO string. */
@@ -310,7 +312,13 @@ export async function consumeRateSlot(
 
 export async function insertLead(
   db: SupabaseClient,
-  input: { sessionId: string; name: string; company: string | null; email: string; note: string | null },
+  input: {
+    sessionId: string;
+    name: string;
+    company: string | null;
+    email: string;
+    note: string | null;
+  },
 ): Promise<boolean> {
   const { error } = await db.from("leads").insert({
     session_id: input.sessionId,
@@ -350,6 +358,9 @@ export async function insertSummaryOut(
 }
 
 export async function markSummarySent(db: SupabaseClient, sessionId: string): Promise<void> {
-  await db.from("summaries_out").update({ sent_at: new Date().toISOString() }).eq("session_id", sessionId);
+  await db
+    .from("summaries_out")
+    .update({ sent_at: new Date().toISOString() })
+    .eq("session_id", sessionId);
   await db.from("sessions").update({ summary_sent: true }).eq("id", sessionId);
 }

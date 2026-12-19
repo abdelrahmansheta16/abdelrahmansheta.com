@@ -12,7 +12,10 @@ const REQUEST: ProviderRequest = {
   signal: new AbortController().signal,
 };
 
-function fake(name: "deepseek" | "anthropic", script: () => AsyncIterable<ProviderEvent>): ProviderAdapter {
+function fake(
+  name: "deepseek" | "anthropic",
+  script: () => AsyncIterable<ProviderEvent>,
+): ProviderAdapter {
   return { name, model: `${name}-test`, stream: script };
 }
 
@@ -22,7 +25,9 @@ async function collect(source: AsyncIterable<ProviderEvent>): Promise<ProviderEv
   return out;
 }
 
-const finish = (reason: ProviderEvent extends never ? never : "stop" | "content_filter"): ProviderEvent => ({
+const finish = (
+  reason: ProviderEvent extends never ? never : "stop" | "content_filter",
+): ProviderEvent => ({
   type: "finish",
   reason,
 });
@@ -37,7 +42,10 @@ describe("withFailover", () => {
       yield { type: "text", delta: "fallback" };
     });
     const events = await collect(withFailover(primary, fallback).stream(REQUEST));
-    expect(events).toEqual([{ type: "text", delta: "primary" }, { type: "finish", reason: "stop" }]);
+    expect(events).toEqual([
+      { type: "text", delta: "primary" },
+      { type: "finish", reason: "stop" },
+    ]);
   });
 
   it("switches on an upstream error before the first token", async () => {
@@ -52,7 +60,10 @@ describe("withFailover", () => {
       yield finish("stop");
     });
     const events = await collect(withFailover(primary, fallback).stream(REQUEST));
-    expect(events).toEqual([{ type: "text", delta: "fallback" }, { type: "finish", reason: "stop" }]);
+    expect(events).toEqual([
+      { type: "text", delta: "fallback" },
+      { type: "finish", reason: "stop" },
+    ]);
   });
 
   it("switches on an error event before the first token", async () => {
@@ -76,7 +87,10 @@ describe("withFailover", () => {
       yield finish("stop");
     });
     const events = await collect(withFailover(primary, fallback).stream(REQUEST));
-    expect(events).toEqual([{ type: "text", delta: "answered" }, { type: "finish", reason: "stop" }]);
+    expect(events).toEqual([
+      { type: "text", delta: "answered" },
+      { type: "finish", reason: "stop" },
+    ]);
   });
 
   it("does NOT switch once the primary has produced a token", async () => {
@@ -104,14 +118,22 @@ describe("withFailover", () => {
       });
     const events = await collect(withFailover(dead("deepseek"), dead("anthropic")).stream(REQUEST));
     expect(events).toEqual([
-      { type: "finish", reason: "error", usage: { promptTokens: 0, cacheHitTokens: 0, cacheMissTokens: 0, completionTokens: 0 } },
+      {
+        type: "finish",
+        reason: "error",
+        usage: { promptTokens: 0, cacheHitTokens: 0, cacheMissTokens: 0, completionTokens: 0 },
+      },
     ]);
   });
 });
 
 describe("firstTokenGuarded", () => {
-  beforeEach(() => { vi.useFakeTimers(); });
-  afterEach(() => { vi.useRealTimers(); });
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it("rejects when no token arrives inside the budget", async () => {
     const stalled: AsyncIterable<ProviderEvent> = {

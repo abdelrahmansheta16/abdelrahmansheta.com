@@ -17,7 +17,10 @@ import {
 import { loadCorpus } from "@/lib/corpus/load";
 import { renderSystemPrompt } from "@/lib/corpus/prompt";
 
-const EXAMPLE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../knowledge.example");
+const EXAMPLE_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../../knowledge.example",
+);
 const temps: string[] = [];
 
 async function cloneExample(): Promise<string> {
@@ -80,13 +83,24 @@ describe("compileCorpus", () => {
 
   it("fails when voice-facing text contains digits", async () => {
     const dir = await cloneExample();
-    await append(dir, "persona/fewshot_en.yaml", '- q: "How much did you cut?"\n  a: "By 70 percent."\n');
-    await expect(compileCorpus({ dir })).rejects.toThrow(/voice-facing text contains the digits "70"/);
+    await append(
+      dir,
+      "persona/fewshot_en.yaml",
+      '- q: "How much did you cut?"\n  a: "By 70 percent."\n',
+    );
+    await expect(compileCorpus({ dir })).rejects.toThrow(
+      /voice-facing text contains the digits "70"/,
+    );
   });
 
   it("fails when a story names a proper noun that is not allowlisted", async () => {
     const dir = await cloneExample();
-    await patch(dir, "stories/backfill-outage.yaml", "it is a bet.", "Nightjar Corp learned that too.");
+    await patch(
+      dir,
+      "stories/backfill-outage.yaml",
+      "it is a bet.",
+      "Nightjar Corp learned that too.",
+    );
     await expect(compileCorpus({ dir })).rejects.toThrow(/is not in policy\/allowlist\.txt/);
   });
 
@@ -165,7 +179,9 @@ describe("estimateTokens", () => {
   it("counts o200k_base tokens and grows with the text", () => {
     expect(estimateTokens("")).toBe(0);
     expect(estimateTokens("hello world")).toBeGreaterThan(0);
-    expect(estimateTokens("hello world hello world")).toBeGreaterThan(estimateTokens("hello world"));
+    expect(estimateTokens("hello world hello world")).toBeGreaterThan(
+      estimateTokens("hello world"),
+    );
   });
 
   it("keeps the fail and warn thresholds ordered", () => {

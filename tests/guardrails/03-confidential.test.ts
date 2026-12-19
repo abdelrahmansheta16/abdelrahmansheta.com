@@ -92,7 +92,9 @@ describe.skipIf(!EXAMPLE_CORPUS_READY)(
      */
     it("only exposes project bodies whose public_level is public", () => {
       const summaryOnly = corpus.projects.filter((p) => p.public_level === "summary_only");
-      expect(summaryOnly.length, "knowledge.example needs a summary_only fixture").toBeGreaterThan(0);
+      expect(summaryOnly.length, "knowledge.example needs a summary_only fixture").toBeGreaterThan(
+        0,
+      );
       for (const project of summaryOnly) {
         expect(project.body.trim()).toBe("");
       }
@@ -130,7 +132,9 @@ describe.skipIf(!GUARD_READY)(
     it("carries no body for a summary_only project", () => {
       for (const project of shipped.projects) {
         if (project.public_level === "summary_only") {
-          expect(project.body.trim(), `${project.slug}: summary_only body must be dropped`).toBe("");
+          expect(project.body.trim(), `${project.slug}: summary_only body must be dropped`).toBe(
+            "",
+          );
         }
       }
     });

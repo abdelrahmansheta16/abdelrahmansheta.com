@@ -3,11 +3,11 @@
 Plain SQL, no ORM. Migrations are **append-only** and numbered: once `0003_cron.sql` has been applied
 anywhere, it is never edited — add `0004_…` instead.
 
-| File | What it adds |
-|---|---|
-| `0001_init.sql` | every table, the generated `delete_after` retention columns, the indexes, RLS on with no policies |
+| File                 | What it adds                                                                                                                    |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `0001_init.sql`      | every table, the generated `delete_after` retention columns, the indexes, RLS on with no policies                               |
 | `0002_functions.sql` | `reserve_voice_session`, `settle_voice_session`, `can_send_email`, `close_stale_sessions`, `purge_expired`, `apply_spend_rules` |
-| `0003_cron.sql` | `pg_cron` schedules, guarded so the file is a no-op where the extension is absent |
+| `0003_cron.sql`      | `pg_cron` schedules, guarded so the file is a no-op where the extension is absent                                               |
 
 ## Applying them
 
@@ -50,7 +50,7 @@ database can be reused between runs.
   simultaneous mints cannot both squeeze past the 720 s/day cap.
 - `settle_voice_session` only settles a session whose `duration_secs` is still null; a replayed
   ElevenLabs webhook therefore returns 0 and changes nothing.
-- `can_send_email` *consumes* a unit of the daily budget when it returns true. Call it once, immediately
+- `can_send_email` _consumes_ a unit of the daily budget when it returns true. Call it once, immediately
   before sending, and never in a loop.
 - `apply_spend_rules` clears the overrides below $27, which is also how the caps reset on the 1st.
 - All day arithmetic is UTC (`(now() at time zone 'utc')::date`) so the caps do not drift with the

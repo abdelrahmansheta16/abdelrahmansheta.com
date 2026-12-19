@@ -104,7 +104,10 @@ interface ConvertOptions {
 }
 
 /** OpenAI-shaped history -> AI SDK ModelMessage[]. Exported for tests. */
-export function toModelMessages(messages: ChatMessage[], opts: ConvertOptions = {}): ModelMessage[] {
+export function toModelMessages(
+  messages: ChatMessage[],
+  opts: ConvertOptions = {},
+): ModelMessage[] {
   const out: ModelMessage[] = [];
   let systemSeen = false;
 

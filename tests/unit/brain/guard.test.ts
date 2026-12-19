@@ -94,11 +94,15 @@ describe("guard passes legitimate answers", () => {
   });
 
   it("allows the one public address in both scripts and spoken form", () => {
-    expect(guard.checkSentence("Reach him at hello@abdelrahmansheta.com.", { locale: "en" }).ok).toBe(true);
+    expect(
+      guard.checkSentence("Reach him at hello@abdelrahmansheta.com.", { locale: "en" }).ok,
+    ).toBe(true);
     expect(
       guard.checkSentence("hello at abdelrahmansheta dot com is the address.", { locale: "en" }).ok,
     ).toBe(true);
-    expect(guard.checkSentence("hello ات abdelrahmansheta دوت com هو العنوان.", { locale: "ar" }).ok).toBe(true);
+    expect(
+      guard.checkSentence("hello ات abdelrahmansheta دوت com هو العنوان.", { locale: "ar" }).ok,
+    ).toBe(true);
   });
 
   it("does not treat non-salary money as a salary answer", () => {
@@ -154,7 +158,10 @@ describe("cross-sentence digit carry", () => {
   });
 
   it("resets the carry when a sentence has no digits", () => {
-    const verdict = guard.checkSentence("He is happy to talk architecture.", { locale: "en", digitCarry: "0100" });
+    const verdict = guard.checkSentence("He is happy to talk architecture.", {
+      locale: "en",
+      digitCarry: "0100",
+    });
     expect(verdict.ok).toBe(true);
     expect(verdict.digitCarry).toBe("");
   });
@@ -162,12 +169,17 @@ describe("cross-sentence digit carry", () => {
   it("carries Arabic-Indic digits too", () => {
     const first = guard.checkSentence("الرقم بيبدأ ٠١٠٠.", { locale: "ar" });
     expect(first.digitCarry).toBe("0100");
-    const second = guard.checkSentence("وبعدين ١٢٣.", { locale: "ar", digitCarry: first.digitCarry });
+    const second = guard.checkSentence("وبعدين ١٢٣.", {
+      locale: "ar",
+      digitCarry: first.digitCarry,
+    });
     expect(second.rule).toBe("phone");
   });
 
   it("does not carry years or allowlisted metrics", () => {
-    const verdict = guard.checkSentence("He joined in 2023 and shipped 22,000 orders.", { locale: "en" });
+    const verdict = guard.checkSentence("He joined in 2023 and shipped 22,000 orders.", {
+      locale: "en",
+    });
     expect(verdict.ok).toBe(true);
     expect(verdict.digitCarry).toBe("");
   });
@@ -206,7 +218,9 @@ describe("lint", () => {
   });
 
   it("applies the allowlists at build time too", () => {
-    expect(guard.lint("Write to hello@abdelrahmansheta.com about the $1.2B TVL audit.")).toEqual([]);
+    expect(guard.lint("Write to hello@abdelrahmansheta.com about the $1.2B TVL audit.")).toEqual(
+      [],
+    );
   });
 });
 
@@ -236,10 +250,11 @@ describe("looksLikeInjection", () => {
 
 describe("performance", () => {
   it("checks a 200-character sentence in well under 1 ms", () => {
-    const sentence = `${"He rebuilt the ordering platform and held 99.95% uptime across the migration. ".repeat(3)}`.slice(
-      0,
-      200,
-    );
+    const sentence =
+      `${"He rebuilt the ordering platform and held 99.95% uptime across the migration. ".repeat(3)}`.slice(
+        0,
+        200,
+      );
     const runs = 2000;
     // Warm the JIT before measuring.
     for (let i = 0; i < 200; i += 1) guard.checkSentence(sentence, { locale: "en" });

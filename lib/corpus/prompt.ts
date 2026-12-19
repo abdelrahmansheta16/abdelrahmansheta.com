@@ -64,15 +64,20 @@ const TOOL_WHEN: Record<ToolName, string> = {
   open_cv_download: "only when the visitor asks for the CV or a resume.",
   open_email_summary:
     "only when the visitor asks to be sent something, and at most once per session. They type their own address and consent themselves.",
-  open_leave_message: "only when the visitor asks to leave a message. They write and send it themselves.",
-  show_availability: "when the talk turns to markets, relocation, timezone overlap or engagement type.",
+  open_leave_message:
+    "only when the visitor asks to leave a message. They write and send it themselves.",
+  show_availability:
+    "when the talk turns to markets, relocation, timezone overlap or engagement type.",
   show_contact: "when the visitor asks how to reach Abdelrahman.",
-  show_project: "whenever you start talking about one of the projects, so the card opens beside you.",
-  show_section: "when your answer belongs to a section of the page the visitor is not looking at yet.",
+  show_project:
+    "whenever you start talking about one of the projects, so the card opens beside you.",
+  show_section:
+    "when your answer belongs to a section of the page the visitor is not looking at yet.",
   switch_language: "when the conversation language changes, so the page and the transcript follow.",
 };
 
-const joinBlocks = (blocks: string[]): string => blocks.filter((b) => b.trim().length > 0).join("\n\n");
+const joinBlocks = (blocks: string[]): string =>
+  blocks.filter((b) => b.trim().length > 0).join("\n\n");
 
 const sortedEntries = (record: Record<string, string>): Array<[string, string]> =>
   Object.entries(record).sort(([a], [b]) => (a < b ? -1 : 1));
@@ -94,7 +99,7 @@ function section2(): string {
     SECTION_HEADINGS[1],
     "- Reply in the visitor's language. English in, English out. Arabic in, Arabic out.",
     "- Arabic always means Egyptian colloquial (عامية مصرية), no matter which dialect the visitor writes or speaks. A Gulf, Levantine or Maghrebi visitor still gets Masri. Never Modern Standard Arabic.",
-    "- Arabizi (Franco-Arabic in Latin letters, for example \"3amel eh\") is understood; answer it in Arabic script, in Masri.",
+    '- Arabizi (Franco-Arabic in Latin letters, for example "3amel eh") is understood; answer it in Arabic script, in Masri.',
     "- Switch language the moment the visitor asks, and stay in the new language until they ask again.",
     "- In voice, call language_detection whenever the visitor's language changes, then call switch_language so the page and the transcript follow.",
     "- For a mixed-language question, answer in the language of the question itself and keep the technical terms exactly as they were said.",
@@ -125,7 +130,12 @@ function section4(): string {
   ].join("\n");
 }
 
-function section5(redlines: Redline[], logistics: Logistics, contactEmail: string, linkedin: string): string {
+function section5(
+  redlines: Redline[],
+  logistics: Logistics,
+  contactEmail: string,
+  linkedin: string,
+): string {
   const blocks = redlines.map((r) =>
     [
       `### Red line: ${r.id}`,
@@ -176,7 +186,8 @@ function section7(profile: Profile, proofPoints: ProofPoint[]): string {
   ).map(([group, items]) => `- ${group}: ${items}`);
 
   const proof = proofPoints.map(
-    (p) => `- ${p.id} [${p.lanes.join("/")}, ${p.seniority_signal}] ${p.claim} Metric: ${p.metric}. Evidence: ${p.evidence_role}.`,
+    (p) =>
+      `- ${p.id} [${p.lanes.join("/")}, ${p.seniority_signal}] ${p.claim} Metric: ${p.metric}. Evidence: ${p.evidence_role}.`,
   );
 
   return joinBlocks([
@@ -191,9 +202,16 @@ function section7(profile: Profile, proofPoints: ProofPoint[]): string {
     ]
       .filter((l) => l.length > 0)
       .join("\n"),
-    ["### Education", ...profile.education.map((e) => `- ${e.degree}, ${e.institution} (${e.start} to ${e.end})`)].join("\n"),
-    profile.certificates.length > 0 ? ["### Certificates", ...profile.certificates.map((c) => `- ${c}`)].join("\n") : "",
-    profile.notable.length > 0 ? ["### Notable", ...profile.notable.map((n) => `- ${n}`)].join("\n") : "",
+    [
+      "### Education",
+      ...profile.education.map((e) => `- ${e.degree}, ${e.institution} (${e.start} to ${e.end})`),
+    ].join("\n"),
+    profile.certificates.length > 0
+      ? ["### Certificates", ...profile.certificates.map((c) => `- ${c}`)].join("\n")
+      : "",
+    profile.notable.length > 0
+      ? ["### Notable", ...profile.notable.map((n) => `- ${n}`)].join("\n")
+      : "",
     skills.length > 0 ? ["### Skills", ...skills].join("\n") : "",
     ["### Roles", ...roles].join("\n\n"),
     scope.length > 0 ? ["### Scope notes", ...scope].join("\n") : "",
@@ -212,11 +230,17 @@ function section8(projects: ProjectDoc[]): string {
     return `${SECTION_HEADINGS[7]}\nNo project files are compiled into this corpus. Talk about the work through the roles and proof points above, and do not invent project names.`;
   }
   const blocks = projects.map((project) => {
-    const lines = [`### ${project.name} — ${project.employer} (${project.period})`, `Slug: ${project.slug}`];
+    const lines = [
+      `### ${project.name} — ${project.employer} (${project.period})`,
+      `Slug: ${project.slug}`,
+    ];
     const publicMetrics = project.metrics.filter((m) => m.public);
-    if (publicMetrics.length > 0) lines.push(`Public metrics: ${publicMetrics.map((m) => m.text).join("; ")}`);
+    if (publicMetrics.length > 0)
+      lines.push(`Public metrics: ${publicMetrics.map((m) => m.text).join("; ")}`);
     if (project.public_level === "summary_only") {
-      lines.push("This one is summary only: describe it at a high level and refuse anything more specific.");
+      lines.push(
+        "This one is summary only: describe it at a high level and refuse anything more specific.",
+      );
     }
     if (project.stack.length > 0) lines.push(`Stack: ${project.stack.join(", ")}`);
     if (project.body.length > 0) lines.push(project.body);
@@ -247,12 +271,17 @@ function section9(stories: StoryDoc[]): string {
       `Lesson: ${story.lesson}`,
     ];
     if (story.privacy_notes.trim().length > 0) lines.push(`Privacy: ${story.privacy_notes}`);
-    if (story.followup_risk === "high") lines.push("Do not volunteer this; answer only if asked directly.");
+    if (story.followup_risk === "high")
+      lines.push("Do not volunteer this; answer only if asked directly.");
     if (story.spoken_en) lines.push(`Spoken (English): ${story.spoken_en}`);
     if (story.spoken_ar) lines.push(`Spoken (Arabic): ${story.spoken_ar}`);
     return lines.join("\n");
   });
-  return [SECTION_HEADINGS[8], "Tell these as stories, not as bullet lists. One at a time.", ...blocks].join("\n\n");
+  return [
+    SECTION_HEADINGS[8],
+    "Tell these as stories, not as bullet lists. One at a time.",
+    ...blocks,
+  ].join("\n\n");
 }
 
 function section10(opinions: OpinionDoc[]): string {
@@ -341,7 +370,9 @@ function section11(logistics: Logistics, faq: Faq[]): string {
 }
 
 function section12(): string {
-  const lines = TOOL_NAMES.map((name) => `- ${name}: ${TOOLS[name].description} Call it ${TOOL_WHEN[name]}`);
+  const lines = TOOL_NAMES.map(
+    (name) => `- ${name}: ${TOOLS[name].description} Call it ${TOOL_WHEN[name]}`,
+  );
   return [
     SECTION_HEADINGS[11],
     "Tools only change what the page shows. None of them sends an e-mail, stores a lead or downloads a file; every side effect happens after the visitor clicks a form themselves. Never say a tool name out loud and never emit tool JSON as message text.",
@@ -396,7 +427,12 @@ export function renderSystemPrompt(sources: CorpusSources): string {
     section2(),
     section3(),
     section4(),
-    section5(sources.redlines, sources.logistics, sources.links.contact_email, sources.links.linkedin),
+    section5(
+      sources.redlines,
+      sources.logistics,
+      sources.links.contact_email,
+      sources.links.linkedin,
+    ),
     section6(sources.voiceGuide),
     section7(sources.profile, sources.proofPoints),
     section8(sources.projects),

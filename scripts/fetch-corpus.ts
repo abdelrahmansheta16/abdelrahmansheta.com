@@ -38,7 +38,9 @@ export async function fetchCorpus(opts: FetchOptions): Promise<string> {
     },
   });
   if (!response.ok) {
-    throw new Error(`fetchCorpus: GitHub returned ${response.status} ${response.statusText} for ${repo}@${ref}`);
+    throw new Error(
+      `fetchCorpus: GitHub returned ${response.status} ${response.statusText} for ${repo}@${ref}`,
+    );
   }
 
   const workDir = await mkdtemp(path.join(tmpdir(), "portfolio-corpus-"));

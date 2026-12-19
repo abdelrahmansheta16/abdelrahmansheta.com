@@ -22,8 +22,12 @@ export default function ContactCard({
       title={t("cardContact", locale)}
       footer={
         <>
-          {onLeaveMessage ? <CardButton onClick={onLeaveMessage}>{t("leaveMessage", locale)}</CardButton> : null}
-          {onBookCall ? <CardButton onClick={onBookCall}>{t("bookCall", locale)}</CardButton> : null}
+          {onLeaveMessage ? (
+            <CardButton onClick={onLeaveMessage}>{t("leaveMessage", locale)}</CardButton>
+          ) : null}
+          {onBookCall ? (
+            <CardButton onClick={onBookCall}>{t("bookCall", locale)}</CardButton>
+          ) : null}
         </>
       }
     >

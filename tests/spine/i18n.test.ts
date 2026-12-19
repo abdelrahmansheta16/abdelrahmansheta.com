@@ -33,7 +33,11 @@ describe("message catalogues", () => {
 
   it("keeps the Arabic catalogue in Masri, not fusha", () => {
     // Tokenise on Arabic letter runs so that Latin loanwords and substrings never false-positive.
-    const words = new Set(JSON.stringify(ar).split(/[^\u0600-\u06FF]+/).filter(Boolean));
+    const words = new Set(
+      JSON.stringify(ar)
+        .split(/[^\u0600-\u06FF]+/)
+        .filter(Boolean),
+    );
     const fusha = [
       "ماذا",
       "لماذا",

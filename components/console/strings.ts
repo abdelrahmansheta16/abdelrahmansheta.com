@@ -40,7 +40,10 @@ export const S = {
   textOnly: { en: "Text only", ar: "كتابة بس" },
   sessionMeter: { en: "Time left in this call", ar: "الوقت الفاضل في المكالمة" },
   voiceSoon: { en: "Voice is coming soon — type instead", ar: "الصوت لسه جاي — اكتبلي بدالها" },
-  voiceResting: { en: "Voice is resting today — type instead", ar: "الصوت مرتاح النهاردة — اكتبلي بدالها" },
+  voiceResting: {
+    en: "Voice is resting today — type instead",
+    ar: "الصوت مرتاح النهاردة — اكتبلي بدالها",
+  },
   micDenied: {
     en: "This app's built-in browser blocked the microphone.",
     ar: "المتصفح اللي جوه التطبيق دا مانع الميكروفون.",
@@ -56,7 +59,10 @@ export const S = {
   cardCv: { en: "CV", ar: "الـCV" },
   downloadCv: { en: "Download the CV (PDF)", ar: "نزّل الـCV (PDF)" },
   bookCall: { en: "Book a call", ar: "احجز مكالمة" },
-  bookCallUnavailable: { en: "Booking link is not configured yet.", ar: "لينك الحجز لسه مش متظبط." },
+  bookCallUnavailable: {
+    en: "Booking link is not configured yet.",
+    ar: "لينك الحجز لسه مش متظبط.",
+  },
   leaveMessage: { en: "Leave a message", ar: "سيبلي رسالة" },
   yourName: { en: "Your name", ar: "اسمك" },
   yourEmail: { en: "Your e-mail", ar: "إيميلك" },
@@ -87,18 +93,42 @@ export const REASON_COPY: Readonly<Record<ApiReason, Bilingual>> = {
     en: "That looked automated, so I stopped it. Try again in a moment.",
     ar: "الطلب دا باين آلي، فوقفته. جرّب تاني بعد شوية.",
   },
-  no_session: { en: "Say something first, then I can send this.", ar: "اتكلم الأول، وبعدين أقدر أبعت دي." },
-  session_expired: { en: "This session timed out. Start a new one.", ar: "الجلسة دي خلصت. ابدأ واحدة جديدة." },
+  no_session: {
+    en: "Say something first, then I can send this.",
+    ar: "اتكلم الأول، وبعدين أقدر أبعت دي.",
+  },
+  session_expired: {
+    en: "This session timed out. Start a new one.",
+    ar: "الجلسة دي خلصت. ابدأ واحدة جديدة.",
+  },
   invalid_input: { en: "Something in the form isn't right.", ar: "فيه حاجة في الفورم مش مظبوطة." },
   consent_required: { en: "I need the consent box ticked.", ar: "لازم تعلّم على مربع الموافقة." },
   already_sent: { en: "Already sent once this session.", ar: "اتبعتت خلاص في الجلسة دي." },
-  email_capped: { en: "I've hit today's e-mail limit. Try tomorrow.", ar: "وصلت لحد الإيميلات النهاردة. جرّب بكرة." },
+  email_capped: {
+    en: "I've hit today's e-mail limit. Try tomorrow.",
+    ar: "وصلت لحد الإيميلات النهاردة. جرّب بكرة.",
+  },
   guard_blocked: { en: "I can't put that in an e-mail.", ar: "دي حاجة مش هحطها في إيميل." },
-  llm_unavailable: { en: "The model is down. Try again shortly.", ar: "الموديل واقع دلوقتي. جرّب كمان شوية." },
-  killed: { en: "Voice is off right now — type instead.", ar: "الصوت مقفول دلوقتي — اكتبلي بدالها." },
-  capped_global: { en: "Voice is resting today — type instead.", ar: "الصوت مرتاح النهاردة — اكتبلي بدالها." },
-  capped_visitor: { en: "That's your voice time for today — type instead.", ar: "خلص وقت الصوت بتاعك النهاردة — اكتبلي بدالها." },
-  voice_unavailable: { en: "Voice is coming soon — type instead.", ar: "الصوت لسه جاي — اكتبلي بدالها." },
+  llm_unavailable: {
+    en: "The model is down. Try again shortly.",
+    ar: "الموديل واقع دلوقتي. جرّب كمان شوية.",
+  },
+  killed: {
+    en: "Voice is off right now — type instead.",
+    ar: "الصوت مقفول دلوقتي — اكتبلي بدالها.",
+  },
+  capped_global: {
+    en: "Voice is resting today — type instead.",
+    ar: "الصوت مرتاح النهاردة — اكتبلي بدالها.",
+  },
+  capped_visitor: {
+    en: "That's your voice time for today — type instead.",
+    ar: "خلص وقت الصوت بتاعك النهاردة — اكتبلي بدالها.",
+  },
+  voice_unavailable: {
+    en: "Voice is coming soon — type instead.",
+    ar: "الصوت لسه جاي — اكتبلي بدالها.",
+  },
   network: { en: "Network hiccup. Try again.", ar: "النت فصل لحظة. جرّب تاني." },
   unknown: { en: "That didn't work. Try again.", ar: "مامشيتش. جرّب تاني." },
 };

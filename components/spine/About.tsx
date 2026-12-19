@@ -24,14 +24,18 @@ export default async function About({ locale }: { locale: string }) {
   const isArabic = locale === "ar";
   const hasPhoto = photoExists();
 
-  const engagement = logistics.engagement.employment && logistics.engagement.contract
-    ? t("engagementBoth")
-    : logistics.engagement.employment
-      ? t("engagementEmployment")
-      : t("engagementContract");
+  const engagement =
+    logistics.engagement.employment && logistics.engagement.contract
+      ? t("engagementBoth")
+      : logistics.engagement.employment
+        ? t("engagementEmployment")
+        : t("engagementContract");
 
   const facts: Array<{ term: string; value: string }> = [
-    { term: t("availability"), value: isArabic ? logistics.status_phrase_ar : logistics.status_phrase_en },
+    {
+      term: t("availability"),
+      value: isArabic ? logistics.status_phrase_ar : logistics.status_phrase_en,
+    },
     { term: t("basedIn"), value: logistics.based_in },
     { term: t("timezone"), value: logistics.timezone },
     { term: t("engagement"), value: engagement },

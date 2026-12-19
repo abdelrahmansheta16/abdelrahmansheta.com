@@ -52,7 +52,9 @@ describe("chatFetch", () => {
   });
 
   it("sends same-origin credentials so the signed visitor cookie travels", async () => {
-    const spy = vi.fn((_input: unknown, _init?: RequestInit) => Promise.resolve(new Response("ok")));
+    const spy = vi.fn((_input: unknown, _init?: RequestInit) =>
+      Promise.resolve(new Response("ok")),
+    );
     vi.stubGlobal("fetch", spy);
     await chatFetch("/api/chat", { method: "POST" });
     expect(spy).toHaveBeenCalledWith(

@@ -39,42 +39,44 @@ export default async function OpengraphImage({ params }: { params: Promise<{ loc
   const meta = await getTranslations({ locale: useArabic ? "ar" : "en", namespace: "meta" });
 
   const fonts = [
-    ...(arabicFont ? [{ name: "Plex", data: arabicFont, weight: 600 as const, style: "normal" as const }] : []),
-    ...(latinFont ? [{ name: "Plex", data: latinFont, weight: 600 as const, style: "normal" as const }] : []),
+    ...(arabicFont
+      ? [{ name: "Plex", data: arabicFont, weight: 600 as const, style: "normal" as const }]
+      : []),
+    ...(latinFont
+      ? [{ name: "Plex", data: latinFont, weight: 600 as const, style: "normal" as const }]
+      : []),
   ];
 
   return new ImageResponse(
-    (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          backgroundColor: "#0b0b0c",
-          color: "#ededef",
-          padding: 72,
-          direction: useArabic ? "rtl" : "ltr",
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          <div style={{ width: 20, height: 20, borderRadius: 20, backgroundColor: "#e8a33d" }} />
-          <div style={{ display: "flex", fontSize: 26, color: "#9a9aa2" }}>{t("cta")}</div>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 86, letterSpacing: useArabic ? 0 : -2 }}>
-            {meta("siteName")}
-          </div>
-          <div style={{ display: "flex", marginTop: 20, fontSize: 34, color: "#9a9aa2" }}>
-            {t("tagline")}
-          </div>
-        </div>
-
-        <div style={{ display: "flex", fontSize: 26, color: "#9a9aa2" }}>abdelrahmansheta.com</div>
+    <div
+      style={{
+        width: "100%",
+        height: "100%",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        backgroundColor: "#0b0b0c",
+        color: "#ededef",
+        padding: 72,
+        direction: useArabic ? "rtl" : "ltr",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+        <div style={{ width: 20, height: 20, borderRadius: 20, backgroundColor: "#e8a33d" }} />
+        <div style={{ display: "flex", fontSize: 26, color: "#9a9aa2" }}>{t("cta")}</div>
       </div>
-    ),
+
+      <div style={{ display: "flex", flexDirection: "column" }}>
+        <div style={{ display: "flex", fontSize: 86, letterSpacing: useArabic ? 0 : -2 }}>
+          {meta("siteName")}
+        </div>
+        <div style={{ display: "flex", marginTop: 20, fontSize: 34, color: "#9a9aa2" }}>
+          {t("tagline")}
+        </div>
+      </div>
+
+      <div style={{ display: "flex", fontSize: 26, color: "#9a9aa2" }}>abdelrahmansheta.com</div>
+    </div>,
     { ...size, ...(fonts.length > 0 ? { fonts } : {}) },
   );
 }

@@ -16,7 +16,9 @@ describe("detectLocale", () => {
   });
 
   it("flips to en when the Latin content dominates", () => {
-    expect(detectLocale("I rebuilt the whole ordering backend on NestJS and Postgres — يعني")).toBe("en");
+    expect(detectLocale("I rebuilt the whole ordering backend on NestJS and Postgres — يعني")).toBe(
+      "en",
+    );
   });
 
   it("ignores digits and punctuation when there are no letters", () => {

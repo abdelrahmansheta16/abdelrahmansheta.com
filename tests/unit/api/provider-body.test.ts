@@ -12,17 +12,27 @@ import {
 
 describe("prepareCompatibleBody", () => {
   it("injects thinking: disabled", () => {
-    const out = JSON.parse(prepareCompatibleBody('{"model":"deepseek-v4-flash","messages":[]}')) as Record<string, unknown>;
+    const out = JSON.parse(
+      prepareCompatibleBody('{"model":"deepseek-v4-flash","messages":[]}'),
+    ) as Record<string, unknown>;
     expect(out.thinking).toEqual({ type: "disabled" });
   });
 
   it("overwrites an enabled thinking block rather than trusting it", () => {
-    const out = JSON.parse(prepareCompatibleBody('{"thinking":{"type":"enabled"}}')) as Record<string, unknown>;
+    const out = JSON.parse(prepareCompatibleBody('{"thinking":{"type":"enabled"}}')) as Record<
+      string,
+      unknown
+    >;
     expect(out.thinking).toEqual({ type: "disabled" });
   });
 
   it("strips user and user_id", () => {
-    const raw = JSON.stringify({ model: "m", user: "visitor-1", user_id: "visitor-1", messages: [] });
+    const raw = JSON.stringify({
+      model: "m",
+      user: "visitor-1",
+      user_id: "visitor-1",
+      messages: [],
+    });
     const text = prepareCompatibleBody(raw);
     expect(text).not.toContain("user_id");
     expect(text).not.toContain("visitor-1");
@@ -32,7 +42,10 @@ describe("prepareCompatibleBody", () => {
   });
 
   it("leaves everything else byte-identical", () => {
-    const out = JSON.parse(prepareCompatibleBody('{"temperature":0.6,"max_tokens":220}')) as Record<string, unknown>;
+    const out = JSON.parse(prepareCompatibleBody('{"temperature":0.6,"max_tokens":220}')) as Record<
+      string,
+      unknown
+    >;
     expect(out.temperature).toBe(0.6);
     expect(out.max_tokens).toBe(220);
   });
@@ -47,7 +60,12 @@ describe("extractUsage", () => {
   it("prefers DeepSeek's own cache counters", () => {
     const usage = extractUsage(
       { inputTokens: 100, outputTokens: 20 },
-      { prompt_tokens: 40000, completion_tokens: 30, prompt_cache_hit_tokens: 38000, prompt_cache_miss_tokens: 2000 },
+      {
+        prompt_tokens: 40000,
+        completion_tokens: 30,
+        prompt_cache_hit_tokens: 38000,
+        prompt_cache_miss_tokens: 2000,
+      },
     );
     expect(usage).toEqual({
       promptTokens: 40000,
@@ -58,14 +76,21 @@ describe("extractUsage", () => {
   });
 
   it("falls back to the SDK's cachedInputTokens", () => {
-    const usage = extractUsage({ inputTokens: 1000, outputTokens: 10, cachedInputTokens: 800 }, undefined);
+    const usage = extractUsage(
+      { inputTokens: 1000, outputTokens: 10, cachedInputTokens: 800 },
+      undefined,
+    );
     expect(usage.cacheHitTokens).toBe(800);
     expect(usage.cacheMissTokens).toBe(200);
   });
 
   it("falls back again to inputTokenDetails", () => {
     const usage = extractUsage(
-      { inputTokens: 500, outputTokens: 5, inputTokenDetails: { cacheReadTokens: 400, noCacheTokens: 100 } },
+      {
+        inputTokens: 500,
+        outputTokens: 5,
+        inputTokenDetails: { cacheReadTokens: 400, noCacheTokens: 100 },
+      },
       undefined,
     );
     expect(usage.cacheHitTokens).toBe(400);
@@ -110,7 +135,9 @@ describe("toModelMessages", () => {
   });
 
   it("does not attach cache control for DeepSeek", () => {
-    const out = toModelMessages([{ role: "system", content: "corpus" }], { cacheFirstSystem: false });
+    const out = toModelMessages([{ role: "system", content: "corpus" }], {
+      cacheFirstSystem: false,
+    });
     expect(out[0]).not.toHaveProperty("providerOptions");
   });
 
@@ -120,7 +147,13 @@ describe("toModelMessages", () => {
       {
         role: "assistant",
         content: "one moment",
-        tool_calls: [{ id: "c1", type: "function", function: { name: "show_section", arguments: '{"section":"cv"}' } }],
+        tool_calls: [
+          {
+            id: "c1",
+            type: "function",
+            function: { name: "show_section", arguments: '{"section":"cv"}' },
+          },
+        ],
       },
       { role: "tool", content: "ok", name: "show_section", tool_call_id: "c1" },
     ]);
@@ -131,7 +164,11 @@ describe("toModelMessages", () => {
   it("survives unparseable tool arguments", () => {
     const out = toModelMessages([
       { role: "system", content: "s" },
-      { role: "assistant", content: null, tool_calls: [{ id: "c", type: "function", function: { name: "n", arguments: "{oops" } }] },
+      {
+        role: "assistant",
+        content: null,
+        tool_calls: [{ id: "c", type: "function", function: { name: "n", arguments: "{oops" } }],
+      },
     ]);
     const content = (out[1] as { content: Array<{ input?: unknown }> }).content;
     expect(content[0].input).toEqual({});
@@ -141,7 +178,10 @@ describe("toModelMessages", () => {
 describe("toToolSet", () => {
   it("produces one entry per function, with no execute", () => {
     const set = toToolSet([
-      { type: "function", function: { name: "a", description: "d", parameters: { type: "object", properties: {} } } },
+      {
+        type: "function",
+        function: { name: "a", description: "d", parameters: { type: "object", properties: {} } },
+      },
     ]);
     expect(Object.keys(set)).toEqual(["a"]);
     expect(set.a).not.toHaveProperty("execute");

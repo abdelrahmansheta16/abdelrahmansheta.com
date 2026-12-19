@@ -32,7 +32,9 @@ async function exists(dir: string): Promise<boolean> {
  * Abdelrahman's name, and nothing about a green build would say otherwise. So a production build
  * refuses it. ALLOW_EXAMPLE_CORPUS=1 is the deliberate opt-out for someone demoing the fork.
  */
-export async function resolveCorpusDir(env: Record<string, string | undefined> = process.env): Promise<string> {
+export async function resolveCorpusDir(
+  env: Record<string, string | undefined> = process.env,
+): Promise<string> {
   if (env.KNOWLEDGE_DIR) return path.resolve(env.KNOWLEDGE_DIR);
   const sibling = path.resolve(repoRoot, "..", "portfolio-corpus");
   if (await exists(sibling)) return sibling;
@@ -134,11 +136,15 @@ async function main(): Promise<void> {
 
   process.stdout.write(`version: ${corpus.version}\n`);
   process.stdout.write(`tokens: ${corpus.tokenEstimate}\n`);
-  for (const w of [...(warning ? [warning] : []), ...warnings]) process.stdout.write(`warning: ${w}\n`);
-  process.stdout.write(dryRun ? "dry run: nothing written\n" : `written: ${path.relative(repoRoot, OUT_FILE)}\n`);
+  for (const w of [...(warning ? [warning] : []), ...warnings])
+    process.stdout.write(`warning: ${w}\n`);
+  process.stdout.write(
+    dryRun ? "dry run: nothing written\n" : `written: ${path.relative(repoRoot, OUT_FILE)}\n`,
+  );
 }
 
-const invokedDirectly = process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const invokedDirectly =
+  process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (invokedDirectly) {
   main().catch((error: unknown) => {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);

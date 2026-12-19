@@ -35,7 +35,11 @@ export default function MeshBackdrop({ grain = true, className = "" }: MeshBackd
   }, []);
 
   return (
-    <div ref={ref} className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden="true">
+    <div
+      ref={ref}
+      className={`pointer-events-none absolute inset-0 ${className}`}
+      aria-hidden="true"
+    >
       <div className="mesh" data-paused={paused ? "true" : "false"} />
       {grain ? <div className="grain" /> : null}
     </div>

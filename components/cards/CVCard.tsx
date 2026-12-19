@@ -6,9 +6,14 @@ import { t } from "@/components/console/strings";
 
 export default function CVCard({ locale, href = "/cv.pdf" }: { locale: Locale; href?: string }) {
   return (
-    <CardShell title={t("cardCv", locale)} footer={<CardButton href={href}>{t("downloadCv", locale)}</CardButton>}>
+    <CardShell
+      title={t("cardCv", locale)}
+      footer={<CardButton href={href}>{t("downloadCv", locale)}</CardButton>}
+    >
       <p className="opacity-70">
-        {locale === "ar" ? "الـCV كامل، PDF، من غير أي تتبّع." : "The full CV as a PDF. No tracking on the link."}
+        {locale === "ar"
+          ? "الـCV كامل، PDF، من غير أي تتبّع."
+          : "The full CV as a PDF. No tracking on the link."}
       </p>
     </CardShell>
   );

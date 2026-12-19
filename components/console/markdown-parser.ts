@@ -11,8 +11,7 @@ export type Inline =
   | { type: "link"; value: string; href: string };
 
 export type Block =
-  | { type: "paragraph"; inlines: Inline[] }
-  | { type: "list"; ordered: boolean; items: Inline[][] };
+  { type: "paragraph"; inlines: Inline[] } | { type: "list"; ordered: boolean; items: Inline[][] };
 
 /** Only http(s) and mailto survive; everything else (javascript:, data:) is rendered as plain text. */
 export function safeHref(href: string): string | null {
@@ -32,7 +31,9 @@ export function parseInline(text: string): Inline[] {
     if (start > index) nodes.push({ type: "text", value: text.slice(index, start) });
     if (match[1] !== undefined && match[2] !== undefined) {
       const href = safeHref(match[2]);
-      nodes.push(href ? { type: "link", value: match[1], href } : { type: "text", value: match[0] });
+      nodes.push(
+        href ? { type: "link", value: match[1], href } : { type: "text", value: match[0] },
+      );
     } else if (match[3] !== undefined) {
       nodes.push({ type: "bold", value: match[3] });
     } else if (match[4] !== undefined) {
@@ -81,7 +82,7 @@ export function parseMarkdown(source: string): Block[] {
         flushList();
         list = { ordered: isOrdered, items: [] };
       }
-      list.items.push(parseInline((bullet?.[1] ?? ordered?.[1]) ?? ""));
+      list.items.push(parseInline(bullet?.[1] ?? ordered?.[1] ?? ""));
       continue;
     }
     if (line.trim().length === 0) {

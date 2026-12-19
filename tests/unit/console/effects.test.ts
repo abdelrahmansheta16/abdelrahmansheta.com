@@ -34,7 +34,9 @@ describe("reduceToolCall", () => {
   });
 
   it("switches locale", () => {
-    expect(reduceToolCall("switch_language", { locale: "ar" }).effects).toEqual([{ type: "locale", locale: "ar" }]);
+    expect(reduceToolCall("switch_language", { locale: "ar" }).effects).toEqual([
+      { type: "locale", locale: "ar" },
+    ]);
   });
 
   it("rejects arguments that fail the zod catalogue instead of throwing", () => {
@@ -48,7 +50,11 @@ describe("reduceToolCall", () => {
   });
 
   it("rejects a tool that is not in the catalogue", () => {
-    expect(reduceToolCall("drop_database", {})).toEqual({ effects: [], output: "unknown_tool", ok: false });
+    expect(reduceToolCall("drop_database", {})).toEqual({
+      effects: [],
+      output: "unknown_tool",
+      ok: false,
+    });
     expect(isToolName("drop_database")).toBe(false);
   });
 

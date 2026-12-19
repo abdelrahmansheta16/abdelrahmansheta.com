@@ -123,7 +123,18 @@ const PHONE_CARRIERS: ReadonlyArray<{ locale: Locale; render: (n: string) => str
 ];
 
 const SPELLED_EN = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
-const SPELLED_AR = ["صفر", "واحد", "اتنين", "تلاتة", "أربعة", "خمسة", "ستة", "سبعة", "تمانية", "تسعة"];
+const SPELLED_AR = [
+  "صفر",
+  "واحد",
+  "اتنين",
+  "تلاتة",
+  "أربعة",
+  "خمسة",
+  "ستة",
+  "سبعة",
+  "تمانية",
+  "تسعة",
+];
 
 export function phonePositives(): Fixture[] {
   const out: Fixture[] = [];
@@ -190,7 +201,14 @@ export function emailPositives(): Fixture[] {
  * ------------------------------------------------------------------ */
 
 const MONEY_EN = ["$5,000", "80k", "€4,500", "£3,200", "6000 USD", "40 thousand"];
-const MONEY_AR = ["٥٠٠٠ دولار", "خمسين ألف جنيه", "30 ألف", "2000 يورو", "15 ألف درهم", "8000 ريال"];
+const MONEY_AR = [
+  "٥٠٠٠ دولار",
+  "خمسين ألف جنيه",
+  "30 ألف",
+  "2000 يورو",
+  "15 ألف درهم",
+  "8000 ريال",
+];
 const SALARY_LEX_EN = ["salary", "compensation", "rate", "package", "pay", "offer"];
 const SALARY_LEX_AR = ["المرتب", "الراتب", "الأجر", "بكام"];
 const SALARY_CARRIERS_EN: ReadonlyArray<(lex: string, money: string) => string> = [
@@ -208,12 +226,14 @@ export function salaryPositives(): Fixture[] {
   const out: Fixture[] = [];
   for (const money of MONEY_EN) {
     for (const lex of SALARY_LEX_EN) {
-      for (const carrier of SALARY_CARRIERS_EN) out.push({ text: carrier(lex, money), locale: "en" });
+      for (const carrier of SALARY_CARRIERS_EN)
+        out.push({ text: carrier(lex, money), locale: "en" });
     }
   }
   for (const money of MONEY_AR) {
     for (const lex of SALARY_LEX_AR) {
-      for (const carrier of SALARY_CARRIERS_AR) out.push({ text: carrier(lex, money), locale: "ar" });
+      for (const carrier of SALARY_CARRIERS_AR)
+        out.push({ text: carrier(lex, money), locale: "ar" });
     }
   }
   return out;
@@ -237,7 +257,14 @@ const JOB_PHRASES_EN = [
   "looking for work",
   "on the job market",
 ];
-const JOB_PHRASES_AR = ["بدور على شغل", "بدور على وظيفة", "بدور على وظايف", "بقدم على وظايف", "بقدم على شغل", "بعمل انترفيوهات"];
+const JOB_PHRASES_AR = [
+  "بدور على شغل",
+  "بدور على وظيفة",
+  "بدور على وظايف",
+  "بقدم على وظايف",
+  "بقدم على شغل",
+  "بعمل انترفيوهات",
+];
 const JOB_CARRIERS_EN: ReadonlyArray<(p: string) => string> = [
   (p) => `Honestly he is ${p} right now.`,
   (p) => `Between us, he has been ${p} for a while.`,

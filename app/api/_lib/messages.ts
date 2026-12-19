@@ -38,9 +38,13 @@ export function toChatMessages(messages: ModelMessage[]): ChatMessage[] {
 
     if (m.role === "assistant" && Array.isArray(m.content)) {
       const calls = m.content
-        .filter((p): p is { type: "tool-call"; toolCallId: string; toolName: string; input: unknown } => {
-          return p !== null && typeof p === "object" && (p as { type?: unknown }).type === "tool-call";
-        })
+        .filter(
+          (p): p is { type: "tool-call"; toolCallId: string; toolName: string; input: unknown } => {
+            return (
+              p !== null && typeof p === "object" && (p as { type?: unknown }).type === "tool-call"
+            );
+          },
+        )
         .map((p) => ({
           id: p.toolCallId,
           type: "function" as const,

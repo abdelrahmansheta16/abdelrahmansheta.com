@@ -88,9 +88,10 @@ describe.skipIf(!MIGRATIONS_READY)(
         (name) => !flat.includes(`revoke execute on function public.${name}(`),
       );
 
-      expect(defined.length, "expected security definer functions in the migrations").toBeGreaterThan(
-        0,
-      );
+      expect(
+        defined.length,
+        "expected security definer functions in the migrations",
+      ).toBeGreaterThan(0);
       expect(unrevoked, "add an explicit revoke ... from public for these").toEqual([]);
     });
   },

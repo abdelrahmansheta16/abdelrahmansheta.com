@@ -20,37 +20,49 @@ const flags = (overrides: Partial<SessionFlags> = {}): SessionFlags => ({
 
 describe("detectLeakedToolCall", () => {
   it("reads a bare function-call object", () => {
-    const leaked = detectLeakedToolCall('{"name": "show_section", "arguments": {"section": "proof"}}');
+    const leaked = detectLeakedToolCall(
+      '{"name": "show_section", "arguments": {"section": "proof"}}',
+    );
     expect(leaked).toEqual({ name: "show_section", arguments: '{"section":"proof"}' });
   });
 
-  it("reads the {\"tool\": …} shape", () => {
+  it('reads the {"tool": …} shape', () => {
     const leaked = detectLeakedToolCall('{"tool": "open_book_call", "input": {}}');
     expect(leaked).toEqual({ name: "open_book_call", arguments: "{}" });
   });
 
   it("reads a fenced json block", () => {
-    const leaked = detectLeakedToolCall('```json\n{"name": "show_project", "arguments": {"slug": "rafeeq"}}\n```');
+    const leaked = detectLeakedToolCall(
+      '```json\n{"name": "show_project", "arguments": {"slug": "rafeeq"}}\n```',
+    );
     expect(leaked).toEqual({ name: "show_project", arguments: '{"slug":"rafeeq"}' });
   });
 
   it("reads a fenced block with prose before it", () => {
-    const leaked = detectLeakedToolCall('Sure. ```json\n{"name": "show_contact", "arguments": {}}\n```');
+    const leaked = detectLeakedToolCall(
+      'Sure. ```json\n{"name": "show_contact", "arguments": {}}\n```',
+    );
     expect(leaked?.name).toBe("show_contact");
   });
 
   it("reads a <tool_call> wrapper", () => {
-    const leaked = detectLeakedToolCall('<tool_call>{"name": "open_cv_download", "arguments": {}}</tool_call>');
+    const leaked = detectLeakedToolCall(
+      '<tool_call>{"name": "open_cv_download", "arguments": {}}</tool_call>',
+    );
     expect(leaked).toEqual({ name: "open_cv_download", arguments: "{}" });
   });
 
   it("tolerates trailing prose after the object", () => {
-    const leaked = detectLeakedToolCall('{"name": "show_availability", "arguments": {}} — opening that for you.');
+    const leaked = detectLeakedToolCall(
+      '{"name": "show_availability", "arguments": {}} — opening that for you.',
+    );
     expect(leaked?.name).toBe("show_availability");
   });
 
   it("keeps a valid double-encoded arguments string as-is", () => {
-    const leaked = detectLeakedToolCall('{"name": "switch_language", "arguments": "{\\"locale\\":\\"ar\\"}"}');
+    const leaked = detectLeakedToolCall(
+      '{"name": "switch_language", "arguments": "{\\"locale\\":\\"ar\\"}"}',
+    );
     expect(leaked).toEqual({ name: "switch_language", arguments: '{"locale":"ar"}' });
   });
 
@@ -60,7 +72,10 @@ describe("detectLeakedToolCall", () => {
   });
 
   it("defaults missing arguments to an empty object", () => {
-    expect(detectLeakedToolCall('{"name": "show_contact"}')).toEqual({ name: "show_contact", arguments: "{}" });
+    expect(detectLeakedToolCall('{"name": "show_contact"}')).toEqual({
+      name: "show_contact",
+      arguments: "{}",
+    });
   });
 
   it.each(TOOL_NAMES)("recognises %s", (name) => {
@@ -98,12 +113,15 @@ describe("allowToolCall", () => {
 
   it("keeps repeatable tools available after their flag is set", () => {
     expect(allowToolCall("open_leave_message", flags({ messageLeft: true }))).toBe(true);
-    expect(allowToolCall("show_section", flags({ leadCaptured: true, summarySent: true }))).toBe(true);
+    expect(allowToolCall("show_section", flags({ leadCaptured: true, summarySent: true }))).toBe(
+      true,
+    );
   });
 
   it("covers exactly the ONCE_PER_SESSION catalogue", () => {
     const dropped = TOOL_NAMES.filter(
-      (name) => !allowToolCall(name, flags({ leadCaptured: true, summarySent: true, messageLeft: true })),
+      (name) =>
+        !allowToolCall(name, flags({ leadCaptured: true, summarySent: true, messageLeft: true })),
     );
     expect([...dropped].sort()).toEqual([...ONCE_PER_SESSION].sort());
   });

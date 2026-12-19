@@ -11,27 +11,27 @@ Every variable lives in Vercel project settings and in `.env.local` for developm
 is the canonical list and `tests/guardrails/11-repo-hygiene.test.ts` fails if the code reads
 something the example does not document.
 
-| Variable                                                     | Where               | What breaks without it                                          |
-| ------------------------------------------------------------ | ------------------- | --------------------------------------------------------------- |
-| `KNOWLEDGE_DIR`                                              | build               | Local corpus path. CI/Vercel use `CORPUS_REPO_TOKEN` instead.   |
-| `CORPUS_REPO_TOKEN`                                          | build               | Fine-grained read-only PAT for `portfolio-corpus`. Build fails. |
-| `LLM_PRIMARY_API_KEY` / `_BASE_URL` / `_MODEL`               | server              | Primary model. DeepSeek V4 Flash on Alibaba Model Studio (Singapore). |
+| Variable                                                     | Where               | What breaks without it                                                       |
+| ------------------------------------------------------------ | ------------------- | ---------------------------------------------------------------------------- |
+| `KNOWLEDGE_DIR`                                              | build               | Local corpus path. CI/Vercel use `CORPUS_REPO_TOKEN` instead.                |
+| `CORPUS_REPO_TOKEN`                                          | build               | Fine-grained read-only PAT for `portfolio-corpus`. Build fails.              |
+| `LLM_PRIMARY_API_KEY` / `_BASE_URL` / `_MODEL`               | server              | Primary model. DeepSeek V4 Flash on Alibaba Model Studio (Singapore).        |
 | `LLM_FALLBACK_API_KEY` / `_BASE_URL` / `_MODEL`              | server              | Backup model, used automatically when the primary fails. Qwen, same account. |
-| `ANTHROPIC_API_KEY`                                          | server              | Haiku failover. Nothing covers this one.                        |
-| `ELEVENLABS_API_KEY`                                         | server              | Voice token minting. Voice is off; text still works.            |
-| `ELEVENLABS_AGENT_ID`                                        | server              | Which agent to mint against.                                    |
-| `ELEVENLABS_VOICE_ID`                                        | scripts             | `pnpm push:agent` refuses to push without it.                   |
-| `ELEVENLABS_WEBHOOK_SECRET`                                  | server              | Post-call webhook HMAC. Sessions never settle.                  |
-| `LLM_ADAPTER_SECRET`                                         | server + ElevenLabs | `X-Agent-Key` on `/api/llm`. Voice turns 401.                   |
-| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY`                 | server              | All caps and logging. Mint fails closed.                        |
-| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | build               | `/admin` OTP login.                                             |
-| `RESEND_API_KEY`                                             | server              | Messages, lead notifications, summaries, alerts.                |
-| `OWNER_EMAIL`                                                | server              | The **only** recipient of any outbound mail.                    |
-| `VISITOR_COOKIE_SECRET`                                      | server              | Signs the `pv` cookie. Per-visitor cap degrades to per-IP.      |
-| `IP_HASH_SALT`                                               | server              | Daily-salted pseudonymisation. Never rotate mid-day.            |
-| `CAL_URL`                                                    | build               | Book-a-call modal.                                              |
-| `SITE_URL`                                                   | scripts             | Origin baked into the agent's custom-LLM URL.                   |
-| `CRON_SECRET`                                                | server              | Guards `/api/cron/*`. Purge and spend digest stop.              |
+| `ANTHROPIC_API_KEY`                                          | server              | Haiku failover. Nothing covers this one.                                     |
+| `ELEVENLABS_API_KEY`                                         | server              | Voice token minting. Voice is off; text still works.                         |
+| `ELEVENLABS_AGENT_ID`                                        | server              | Which agent to mint against.                                                 |
+| `ELEVENLABS_VOICE_ID`                                        | scripts             | `pnpm push:agent` refuses to push without it.                                |
+| `ELEVENLABS_WEBHOOK_SECRET`                                  | server              | Post-call webhook HMAC. Sessions never settle.                               |
+| `LLM_ADAPTER_SECRET`                                         | server + ElevenLabs | `X-Agent-Key` on `/api/llm`. Voice turns 401.                                |
+| `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY`                 | server              | All caps and logging. Mint fails closed.                                     |
+| `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` | build               | `/admin` OTP login.                                                          |
+| `RESEND_API_KEY`                                             | server              | Messages, lead notifications, summaries, alerts.                             |
+| `OWNER_EMAIL`                                                | server              | The **only** recipient of any outbound mail.                                 |
+| `VISITOR_COOKIE_SECRET`                                      | server              | Signs the `pv` cookie. Per-visitor cap degrades to per-IP.                   |
+| `IP_HASH_SALT`                                               | server              | Daily-salted pseudonymisation. Never rotate mid-day.                         |
+| `CAL_URL`                                                    | build               | Book-a-call modal.                                                           |
+| `SITE_URL`                                                   | scripts             | Origin baked into the agent's custom-LLM URL.                                |
+| `CRON_SECRET`                                                | server              | Guards `/api/cron/*`. Purge and spend digest stop.                           |
 
 Nothing secret is ever logged. If you add a `console.log` around a provider call, log the _shape_,
 never the value.

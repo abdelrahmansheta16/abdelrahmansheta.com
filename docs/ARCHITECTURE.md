@@ -31,7 +31,7 @@ memory, so a cold start or a second instance cannot double-spend.
 One Next.js deploy. The site is server-rendered and works with JavaScript disabled; the agent is a
 client island over it. A hosted platform owns the real-time audio path, because WebRTC, echo
 cancellation, turn-taking and mobile reliability are not where this project's value is. Everything
-that decides what the agent *says* is in this repository.
+that decides what the agent _says_ is in this repository.
 
 ```
 browser ──WebRTC──> voice platform (ASR, turn-taking, TTS with the cloned voice)
@@ -76,8 +76,8 @@ The prompt contains no date, no visitor data and no environment strings, so its 
 the content does. The build fails above 45,000 tokens.
 
 The build lint is deliberately narrower than the runtime guard. At runtime the guard judges what the
-agent *says*, so "I'm actively looking" must be blocked. At build time it judges a document that has to
-*quote* the phrases it forbids: the policy file carries the refusal templates, the few-shots demonstrate
+agent _says_, so "I'm actively looking" must be blocked. At build time it judges a document that has to
+_quote_ the phrases it forbids: the policy file carries the refusal templates, the few-shots demonstrate
 them, and the topics file names the deflected subjects precisely so the agent deflects them. It also
 runs line by line with a narrower phone check, because the runtime loose-digit heuristic is meant for
 one spoken sentence and trips on a dense CV bullet. One shared function (`createCorpusLint`) is used by
@@ -91,7 +91,7 @@ gets a microphone can never spend a second of the budget. The mint route runs a 
 same-origin check, a signed visitor cookie and a SQL reservation before it talks to the platform.
 
 The platform then posts to `/api/llm` for each turn. The adapter authenticates a shared header, swaps a
-placeholder for the compiled corpus, appends session context as the *last* message so the cache prefix
+placeholder for the compiled corpus, appends session context as the _last_ message so the cache prefix
 stays stable, sanitises the visitor's text, and streams the reply back sentence by sentence through the
 guard and the speech normaliser. Barge-in closes the request, which aborts the upstream call so tokens
 stop being billed.
@@ -160,7 +160,7 @@ Text chat continues at a fraction of the cost, so the site never simply breaks.
 
 Three levers, in order of impact. The clone's training audio, recorded speaking spontaneous Masri with
 English technical terms embedded, because that is the code-switching prior the voice needs. The model's
-text: the Arabic sections of the prompt are written *in* Masri, with an explicit forbidden-fusha list
+text: the Arabic sections of the prompt are written _in_ Masri, with an explicit forbidden-fusha list
 and verbatim example exchanges, since research shows frontier models understand dialect but default to
 MSA unless primed. Then normalisation: digits to Egyptian number words before speech, a curated
 diacritics map for genuinely ambiguous words only, and Latin-only pronunciation aliases so one entry

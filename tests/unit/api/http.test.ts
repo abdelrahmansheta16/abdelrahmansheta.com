@@ -19,7 +19,10 @@ import {
   visitorHash,
 } from "@/app/api/_lib/http";
 
-function request(headers: Record<string, string>, url = "https://abdelrahmansheta.com/api/x"): Request {
+function request(
+  headers: Record<string, string>,
+  url = "https://abdelrahmansheta.com/api/x",
+): Request {
   return new Request(url, { headers });
 }
 
@@ -36,8 +39,12 @@ describe("clientIp", () => {
 
 describe("ipHash", () => {
   const original = process.env.IP_HASH_SALT;
-  beforeEach(() => { process.env.IP_HASH_SALT = "salty"; });
-  afterEach(() => { process.env.IP_HASH_SALT = original; });
+  beforeEach(() => {
+    process.env.IP_HASH_SALT = "salty";
+  });
+  afterEach(() => {
+    process.env.IP_HASH_SALT = original;
+  });
 
   it("is a hex digest that never contains the address itself", () => {
     const hash = ipHash(request({ "x-forwarded-for": "203.0.113.7" }));
@@ -91,16 +98,26 @@ describe("safeEqual", () => {
 
 describe("isSameOrigin", () => {
   it("accepts a matching Origin or Referer", () => {
-    expect(isSameOrigin(request({ host: "abdelrahmansheta.com", origin: "https://abdelrahmansheta.com" }))).toBe(true);
     expect(
-      isSameOrigin(request({ host: "abdelrahmansheta.com", referer: "https://abdelrahmansheta.com/ar" })),
+      isSameOrigin(
+        request({ host: "abdelrahmansheta.com", origin: "https://abdelrahmansheta.com" }),
+      ),
+    ).toBe(true);
+    expect(
+      isSameOrigin(
+        request({ host: "abdelrahmansheta.com", referer: "https://abdelrahmansheta.com/ar" }),
+      ),
     ).toBe(true);
   });
 
   it("rejects another origin, a missing one and a malformed one", () => {
-    expect(isSameOrigin(request({ host: "abdelrahmansheta.com", origin: "https://evil.example" }))).toBe(false);
+    expect(
+      isSameOrigin(request({ host: "abdelrahmansheta.com", origin: "https://evil.example" })),
+    ).toBe(false);
     expect(isSameOrigin(request({ host: "abdelrahmansheta.com" }))).toBe(false);
-    expect(isSameOrigin(request({ host: "abdelrahmansheta.com", origin: "not a url" }))).toBe(false);
+    expect(isSameOrigin(request({ host: "abdelrahmansheta.com", origin: "not a url" }))).toBe(
+      false,
+    );
   });
 });
 
@@ -142,7 +159,10 @@ describe("requiredEnv", () => {
   it("lists only the missing or empty names", () => {
     process.env.TEST_PRESENT = "x";
     process.env.TEST_EMPTY = "";
-    expect(requiredEnv("TEST_PRESENT", "TEST_EMPTY", "TEST_ABSENT")).toEqual(["TEST_EMPTY", "TEST_ABSENT"]);
+    expect(requiredEnv("TEST_PRESENT", "TEST_EMPTY", "TEST_ABSENT")).toEqual([
+      "TEST_EMPTY",
+      "TEST_ABSENT",
+    ]);
     delete process.env.TEST_PRESENT;
     delete process.env.TEST_EMPTY;
   });

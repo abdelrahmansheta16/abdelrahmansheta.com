@@ -5,13 +5,21 @@ import type { ConsoleCorpus } from "@/components/console/types";
 import CardShell from "@/components/cards/CardShell";
 import { t } from "@/components/console/strings";
 
-export default function AvailabilityCard({ corpus, locale }: { corpus: ConsoleCorpus; locale: Locale }) {
+export default function AvailabilityCard({
+  corpus,
+  locale,
+}: {
+  corpus: ConsoleCorpus;
+  locale: Locale;
+}) {
   const { logistics } = corpus;
   const markets = Object.entries(logistics.markets);
   const overlap = Object.entries(logistics.overlap);
   return (
     <CardShell title={t("cardAvailability", locale)}>
-      <p className="font-medium">{locale === "ar" ? logistics.status_phrase_ar : logistics.status_phrase_en}</p>
+      <p className="font-medium">
+        {locale === "ar" ? logistics.status_phrase_ar : logistics.status_phrase_en}
+      </p>
       <p className="opacity-70">
         {logistics.based_in} · {logistics.timezone}
       </p>
@@ -26,7 +34,9 @@ export default function AvailabilityCard({ corpus, locale }: { corpus: ConsoleCo
         </ul>
       ) : null}
       {overlap.length > 0 ? (
-        <p className="opacity-70">{overlap.map(([city, hours]) => `${city}: ${hours}`).join(" · ")}</p>
+        <p className="opacity-70">
+          {overlap.map(([city, hours]) => `${city}: ${hours}`).join(" · ")}
+        </p>
       ) : null}
       <p className="opacity-70">
         {logistics.engagement.employment ? (locale === "ar" ? "توظيف" : "Employment") : null}

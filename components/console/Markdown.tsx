@@ -29,13 +29,22 @@ function Inlines({ nodes, locale }: { nodes: Inline[]; locale: Locale }) {
             );
           case "code":
             return (
-              <code key={i} className="rounded bg-black/5 px-1 py-0.5 text-[0.9em] dark:bg-white/10">
+              <code
+                key={i}
+                className="rounded bg-black/5 px-1 py-0.5 text-[0.9em] dark:bg-white/10"
+              >
                 <bdi>{node.value}</bdi>
               </code>
             );
           case "link":
             return (
-              <a key={i} className="underline" href={node.href} rel="noopener noreferrer" target="_blank">
+              <a
+                key={i}
+                className="underline"
+                href={node.href}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
                 <Text value={node.value} locale={locale} />
               </a>
             );

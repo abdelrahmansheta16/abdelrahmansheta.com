@@ -21,7 +21,10 @@ export class VoiceEmitter {
     };
   }
 
-  emit<E extends keyof VoiceSessionEvents>(event: E, ...args: Parameters<VoiceSessionEvents[E]>): void {
+  emit<E extends keyof VoiceSessionEvents>(
+    event: E,
+    ...args: Parameters<VoiceSessionEvents[E]>
+  ): void {
     const set = this.handlers[event] as Set<VoiceSessionEvents[E]>;
     for (const handler of [...set]) {
       // A listener that throws must not take the transport down with it.

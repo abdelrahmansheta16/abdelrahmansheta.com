@@ -29,7 +29,12 @@ describe("loadCorpus", () => {
     const { sources, warnings } = await loadCorpus(EXAMPLE_DIR);
     expect(sources.profile.name).toBe("Nour Example");
     expect(sources.proofPoints.length).toBeGreaterThan(0);
-    expect(sources.redlines.map((r) => r.id).sort()).toEqual(["confidential", "contact", "job_seeking", "salary"]);
+    expect(sources.redlines.map((r) => r.id).sort()).toEqual([
+      "confidential",
+      "contact",
+      "job_seeking",
+      "salary",
+    ]);
     // Two projects, one per public_level: the guardrails need a summary_only fixture to assert
     // against, and loaded sources still carry its body — the compiler is what drops it.
     expect(sources.projects.map((p) => p.public_level).sort()).toEqual(["public", "summary_only"]);

@@ -40,7 +40,9 @@ describe("findDenylistHits", () => {
   const denylist = ["01000000000", "someone@example.com", "0100 000 0000"];
 
   it("finds an ASCII match regardless of case", () => {
-    expect(findDenylistHits("write to SOMEONE@Example.com", denylist)).toEqual(["someone@example.com"]);
+    expect(findDenylistHits("write to SOMEONE@Example.com", denylist)).toEqual([
+      "someone@example.com",
+    ]);
   });
 
   it("finds a number written in Arabic-Indic digits", () => {
@@ -71,7 +73,9 @@ describe("findAllowlistViolations", () => {
   const allowlist = ["Fanous", "Puffer Protocol", "Postgres"];
 
   it("flags a capitalised token that is not allowlisted", () => {
-    expect(findAllowlistViolations("I shipped it at Fanous on Kafka.", allowlist)).toEqual(["Kafka"]);
+    expect(findAllowlistViolations("I shipped it at Fanous on Kafka.", allowlist)).toEqual([
+      "Kafka",
+    ]);
   });
 
   it("clears both words of a multi-word entry", () => {
@@ -93,7 +97,10 @@ describe("findAllowlistViolations", () => {
 
 describe("collectStrings", () => {
   it("walks nested arrays and objects", () => {
-    expect(collectStrings({ a: "one", b: [{ c: "two" }, 3, null], d: true })).toEqual(["one", "two"]);
+    expect(collectStrings({ a: "one", b: [{ c: "two" }, 3, null], d: true })).toEqual([
+      "one",
+      "two",
+    ]);
   });
 });
 

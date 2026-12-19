@@ -37,7 +37,9 @@ export default async function CvPage({ params }: PageProps<"/[locale]/cv">) {
         <article id="cv" className="relative isolate mx-auto max-w-3xl overflow-hidden px-5 py-14">
           <ProseMesh />
           <header className="border-b border-border pb-6">
-            <h1 className="grad-text text-3xl font-semibold tracking-tight sm:text-4xl">{profile.name}</h1>
+            <h1 className="grad-text text-3xl font-semibold tracking-tight sm:text-4xl">
+              {profile.name}
+            </h1>
             <p className="mt-1 text-muted">{profile.headline}</p>
             <p className="mt-1 text-sm text-muted">
               {profile.location} ·{" "}

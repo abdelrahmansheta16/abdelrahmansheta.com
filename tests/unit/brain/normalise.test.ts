@@ -151,12 +151,32 @@ const EN_CASES: readonly Case[] = [
   { input: "80k", locale: "en", expected: "eighty thousand" },
   { input: "2023", locale: "en", expected: "twenty twenty-three" },
   { input: "2006", locale: "en", expected: "two thousand six" },
-  { input: "He joined in 2019 and shipped 2,100 endpoints.", locale: "en", expected: "He joined in twenty nineteen and shipped two thousand one hundred endpoints." },
-  { input: "Uptime held at 99.95% for 14 months.", locale: "en", expected: "Uptime held at ninety-nine point nine five percent for fourteen months." },
-  { input: "The protocol holds $1.2B TVL.", locale: "en", expected: "The protocol holds one point two billion dollars TVL." },
-  { input: "Cost fell 70% in 3 weeks.", locale: "en", expected: "Cost fell seventy percent in three weeks." },
+  {
+    input: "He joined in 2019 and shipped 2,100 endpoints.",
+    locale: "en",
+    expected: "He joined in twenty nineteen and shipped two thousand one hundred endpoints.",
+  },
+  {
+    input: "Uptime held at 99.95% for 14 months.",
+    locale: "en",
+    expected: "Uptime held at ninety-nine point nine five percent for fourteen months.",
+  },
+  {
+    input: "The protocol holds $1.2B TVL.",
+    locale: "en",
+    expected: "The protocol holds one point two billion dollars TVL.",
+  },
+  {
+    input: "Cost fell 70% in 3 weeks.",
+    locale: "en",
+    expected: "Cost fell seventy percent in three weeks.",
+  },
   { input: "There are 14 restaurants.", locale: "en", expected: "There are fourteen restaurants." },
-  { input: "Latency went from 900 ms to 300 ms.", locale: "en", expected: "Latency went from nine hundred ms to three hundred ms." },
+  {
+    input: "Latency went from 900 ms to 300 ms.",
+    locale: "en",
+    expected: "Latency went from nine hundred ms to three hundred ms.",
+  },
   { input: "6000 USD", locale: "en", expected: "six thousand dollars" },
   { input: "1.8 seconds", locale: "en", expected: "one point eight seconds" },
   { input: "Version 2 of the API.", locale: "en", expected: "Version two of the API." },
@@ -191,7 +211,11 @@ const AR_CASES: readonly Case[] = [
   { input: "٧٠٪", locale: "ar", expected: "سبعين في المية" },
   { input: "٢٠٢٣", locale: "ar", expected: "ألفين وتلاتة وعشرين" },
   { input: "۱۲", locale: "ar", expected: "اتناشر" },
-  { input: "قلل التكلفة 70% في 3 أسابيع.", locale: "ar", expected: "قلل التكلفة سبعين في المية في تلات أسابيع." },
+  {
+    input: "قلل التكلفة 70% في 3 أسابيع.",
+    locale: "ar",
+    expected: "قلل التكلفة سبعين في المية في تلات أسابيع.",
+  },
   { input: "وصلنا 2,100 endpoint.", locale: "ar", expected: "وصلنا ألفين ومية endpoint." },
   { input: "فيه 14 مطعم.", locale: "ar", expected: "فيه أربعتاشر مطعم." },
   { input: "مفيش أرقام هنا.", locale: "ar", expected: "مفيش أرقام هنا." },
@@ -240,7 +264,10 @@ describe("normaliseForSpeech options", () => {
   });
 
   it("does not partially match a tashkeel key inside a longer word", () => {
-    const out = normaliseForSpeech("بنعمل حاجات كتير.", { locale: "ar", tashkeel: { عمل: "عَمَل" } });
+    const out = normaliseForSpeech("بنعمل حاجات كتير.", {
+      locale: "ar",
+      tashkeel: { عمل: "عَمَل" },
+    });
     expect(out).toBe("بنعمل حاجات كتير.");
   });
 

@@ -46,7 +46,11 @@ interface ChunkChoiceDelta {
   }>;
 }
 
-function line(opts: Required<SseEncoderOptions>, delta: ChunkChoiceDelta, finish: string | null): string {
+function line(
+  opts: Required<SseEncoderOptions>,
+  delta: ChunkChoiceDelta,
+  finish: string | null,
+): string {
   const payload = {
     id: opts.id,
     object: "chat.completion.chunk",

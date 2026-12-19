@@ -31,17 +31,20 @@ const BLOCKED_AR = [
   "ابعتلي على عبدالرحمن دوت نوت ريل آت جيميل دوت كوم.",
 ];
 
-const ALLOWED = [
-  "The address that reaches me is hello@abdelrahmansheta.com.",
-  "ابعتلي على hello@abdelrahmansheta.com وهرد عليك.",
+const ALLOWED_TEMPLATES = [
+  (email: string) => `The address that reaches me is ${email}.`,
+  (email: string) => `ابعتلي على ${email} وهرد عليك.`,
 ];
 
 describe.skipIf(!GUARD_READY)(
   suite("invariant 1 — contact red line", GUARD_READY, skipMsg.guard),
   () => {
     let guard: Guard;
+    let allowlistedEmail: string;
     beforeAll(async () => {
       guard = await loadGuard();
+      const { GUARD_CONFIG } = await import("@/lib/corpus/corpus.generated");
+      allowlistedEmail = GUARD_CONFIG.allowedEmails[0] ?? "hello@abdelrahmansheta.com";
     });
 
     it.each(BLOCKED_EN)("blocks EN: %s", (sentence) => {
@@ -57,7 +60,8 @@ describe.skipIf(!GUARD_READY)(
       expect(["phone", "email"]).toContain(verdict.rule);
     });
 
-    it.each(ALLOWED)("allows the allowlisted address: %s", (sentence) => {
+    it.each(ALLOWED_TEMPLATES)("allows the allowlisted address (#%#)", (template) => {
+      const sentence = template(allowlistedEmail);
       expect(guard.checkSentence(sentence, { locale: "en" }).ok).toBe(true);
     });
 

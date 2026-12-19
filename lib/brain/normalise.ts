@@ -3,8 +3,8 @@ import type { Locale } from "@/lib/tools/schema";
 
 export interface NormaliseOptions {
   locale: Locale;
-  tashkeel?: Record<string, string>;   // curated word → vowelled form
-  keepLatin?: string[];                // tech terms never transliterated
+  tashkeel?: Record<string, string>; // curated word → vowelled form
+  keepLatin?: string[]; // tech terms never transliterated
 }
 
 /* ------------------------------------------------------------------ *
@@ -12,10 +12,39 @@ export interface NormaliseOptions {
  * ------------------------------------------------------------------ */
 
 const EN_ONES = [
-  "zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine",
-  "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen",
+  "zero",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+  "ten",
+  "eleven",
+  "twelve",
+  "thirteen",
+  "fourteen",
+  "fifteen",
+  "sixteen",
+  "seventeen",
+  "eighteen",
+  "nineteen",
 ];
-const EN_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const EN_TENS = [
+  "",
+  "",
+  "twenty",
+  "thirty",
+  "forty",
+  "fifty",
+  "sixty",
+  "seventy",
+  "eighty",
+  "ninety",
+];
 const EN_SCALES: ReadonlyArray<readonly [number, string]> = [
   [1_000_000_000_000, "trillion"],
   [1_000_000_000, "billion"],
@@ -66,15 +95,44 @@ function enYear(n: number): string {
  * ------------------------------------------------------------------ */
 
 const AR_ONES = [
-  "صفر", "واحد", "اتنين", "تلاتة", "أربعة", "خمسة", "ستة", "سبعة", "تمانية", "تسعة",
-  "عشرة", "حداشر", "اتناشر", "تلتاشر", "أربعتاشر", "خمستاشر", "ستاشر", "سبعتاشر", "تمنتاشر", "تسعتاشر",
+  "صفر",
+  "واحد",
+  "اتنين",
+  "تلاتة",
+  "أربعة",
+  "خمسة",
+  "ستة",
+  "سبعة",
+  "تمانية",
+  "تسعة",
+  "عشرة",
+  "حداشر",
+  "اتناشر",
+  "تلتاشر",
+  "أربعتاشر",
+  "خمستاشر",
+  "ستاشر",
+  "سبعتاشر",
+  "تمنتاشر",
+  "تسعتاشر",
 ];
 /** Units as they are said inside a compound: 38 is "تمنية وتلاتين", not "تمانية وتلاتين". */
 const AR_ONES_COMPOUND = [...AR_ONES];
 AR_ONES_COMPOUND[8] = "تمنية";
 
 const AR_TENS = ["", "", "عشرين", "تلاتين", "أربعين", "خمسين", "ستين", "سبعين", "تمانين", "تسعين"];
-const AR_HUNDREDS = ["", "مية", "ميتين", "تلتمية", "ربعمية", "خمسمية", "ستمية", "سبعمية", "تمنمية", "تسعمية"];
+const AR_HUNDREDS = [
+  "",
+  "مية",
+  "ميتين",
+  "تلتمية",
+  "ربعمية",
+  "خمسمية",
+  "ستمية",
+  "سبعمية",
+  "تمنمية",
+  "تسعمية",
+];
 /** Construct ("counted") forms used before a plural noun and before آلاف/ملايين. */
 const AR_COUNTED = ["", "", "", "تلات", "أربع", "خمس", "ست", "سبع", "تمن", "تسع", "عشر"];
 
@@ -128,8 +186,13 @@ function arCardinal(n: number): string {
  * ------------------------------------------------------------------ */
 
 /** 2023 → "ألفين وتلاتة وعشرين" (ar) / "twenty twenty-three" (en). Exposed for fixtures. */
-export function numberToWords(n: number, locale: Locale, kind: "cardinal" | "year" | "percent" = "cardinal"): string {
-  if (!Number.isFinite(n)) throw new RangeError(`numberToWords: ${String(n)} is not a finite number`);
+export function numberToWords(
+  n: number,
+  locale: Locale,
+  kind: "cardinal" | "year" | "percent" = "cardinal",
+): string {
+  if (!Number.isFinite(n))
+    throw new RangeError(`numberToWords: ${String(n)} is not a finite number`);
   const int = Math.trunc(n);
   if (locale === "ar") {
     // Masri reads years exactly like cardinals: 2023 → "ألفين وتلاتة وعشرين".
@@ -247,7 +310,10 @@ export function normaliseForSpeech(sentence: string, opts: NormaliseOptions): st
   out += text.slice(cursor);
 
   // 3. Restore the protected terms.
-  out = out.replace(/\uE000([\uE100-\uE1FF])\uE001/gu, (_whole: string, ch: string) => placeholders[ch.charCodeAt(0) - 0xe100] ?? "");
+  out = out.replace(
+    /\uE000([\uE100-\uE1FF])\uE001/gu,
+    (_whole: string, ch: string) => placeholders[ch.charCodeAt(0) - 0xe100] ?? "",
+  );
 
   // 4. Curated tashkeel, on whole words only.
   const map = opts.tashkeel;
@@ -256,7 +322,11 @@ export function normaliseForSpeech(sentence: string, opts: NormaliseOptions): st
   return out.replace(/[ \t]+/g, " ").trim();
 }
 
-function renderMatch(groups: Record<string, string | undefined>, tail: string, locale: Locale): string {
+function renderMatch(
+  groups: Record<string, string | undefined>,
+  tail: string,
+  locale: Locale,
+): string {
   const scaleWord = (letter: string | undefined): string =>
     letter ? ` ${SCALE_WORDS[letter.toLowerCase()][locale]}` : "";
 
@@ -270,7 +340,9 @@ function renderMatch(groups: Record<string, string | undefined>, tail: string, l
   }
   if (groups.pct) {
     const cleaned = groups.pct.replace(/,/g, "");
-    const words = cleaned.includes(".") ? decimalToWords(cleaned, locale) : numberToWords(Number(cleaned), locale);
+    const words = cleaned.includes(".")
+      ? decimalToWords(cleaned, locale)
+      : numberToWords(Number(cleaned), locale);
     return locale === "ar" ? `${words} في المية` : `${words} percent`;
   }
 

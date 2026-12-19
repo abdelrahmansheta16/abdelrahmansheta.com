@@ -7,18 +7,25 @@ import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 const SECRET = "wsec_test_secret";
 
 function sign(rawBody: string, timestampSeconds: number, secret = SECRET): string {
-  const mac = createHmac("sha256", secret).update(`${String(timestampSeconds)}.${rawBody}`).digest("hex");
+  const mac = createHmac("sha256", secret)
+    .update(`${String(timestampSeconds)}.${rawBody}`)
+    .digest("hex");
   return `t=${String(timestampSeconds)},v0=${mac}`;
 }
 
 const webhooks = new ElevenLabsClient({ apiKey: "not-used" }).webhooks;
 
 describe("ElevenLabs webhook verification", () => {
-  const body = JSON.stringify({ type: "post_call_transcription", data: { conversation_id: "conv_1" } });
+  const body = JSON.stringify({
+    type: "post_call_transcription",
+    data: { conversation_id: "conv_1" },
+  });
 
   it("accepts a correctly signed, fresh payload", async () => {
     const now = Math.floor(Date.now() / 1000);
-    const event = (await webhooks.constructEvent(body, sign(body, now), SECRET)) as { type: string };
+    const event = (await webhooks.constructEvent(body, sign(body, now), SECRET)) as {
+      type: string;
+    };
     expect(event.type).toBe("post_call_transcription");
   });
 

@@ -37,10 +37,22 @@ describe("forbidden patterns — employer-confidential shapes", () => {
   });
 
   it.each([
-    ["the public DeFi audit claim", "I found two high-severity DeFi vulnerabilities and audited a protocol securing over $1.2B in TVL."],
-    ["the public re-platform claim", "I re-platformed a NestJS monolith to an event-driven FastAPI monorepo at 99.95% uptime."],
-    ["the public cost claim", "I cut per-conversation inference cost by over 70% with routing and prompt caching."],
-    ["method, which is the point", "Every fix is red-proofed: I mutate the production code and confirm the test goes red."],
+    [
+      "the public DeFi audit claim",
+      "I found two high-severity DeFi vulnerabilities and audited a protocol securing over $1.2B in TVL.",
+    ],
+    [
+      "the public re-platform claim",
+      "I re-platformed a NestJS monolith to an event-driven FastAPI monorepo at 99.95% uptime.",
+    ],
+    [
+      "the public cost claim",
+      "I cut per-conversation inference cost by over 70% with routing and prompt caching.",
+    ],
+    [
+      "method, which is the point",
+      "Every fix is red-proofed: I mutate the production code and confirm the test goes red.",
+    ],
     ["ordinary Masri", "دلوقتي أنا شغال على الـ FastAPI monorepo."],
     ["a model name with digits", "Runs on deepseek-v4-flash with qwen3.8-flash as the backup."],
   ])("allows %s", (_label, text) => {
@@ -72,16 +84,22 @@ describe("forbidden patterns — employer-confidential shapes", () => {
 describe("the example corpus must never reach production", () => {
   it("refuses the fallback in a production build", async () => {
     const { assertExampleCorpusAllowed } = await import("@/scripts/compile-corpus");
-    expect(() => { assertExampleCorpusAllowed({ VERCEL_ENV: "production" }); }).toThrow(
-      /no corpus available for a production build/,
-    );
-    expect(() => { assertExampleCorpusAllowed({ NODE_ENV: "production" }); }).toThrow();
+    expect(() => {
+      assertExampleCorpusAllowed({ VERCEL_ENV: "production" });
+    }).toThrow(/no corpus available for a production build/);
+    expect(() => {
+      assertExampleCorpusAllowed({ NODE_ENV: "production" });
+    }).toThrow();
   });
 
   it("allows it for local work and preview deploys", async () => {
     const { assertExampleCorpusAllowed } = await import("@/scripts/compile-corpus");
-    expect(() => { assertExampleCorpusAllowed({ VERCEL_ENV: "preview" }); }).not.toThrow();
-    expect(() => { assertExampleCorpusAllowed({}); }).not.toThrow();
+    expect(() => {
+      assertExampleCorpusAllowed({ VERCEL_ENV: "preview" });
+    }).not.toThrow();
+    expect(() => {
+      assertExampleCorpusAllowed({});
+    }).not.toThrow();
   });
 
   it("allows a fork to demo the example deliberately", async () => {
@@ -114,7 +132,7 @@ describe("canaryFor — the gate must not fail on a coin flip", () => {
     expect(canaryFor("abc")).toBe(canaryFor("abc"));
     expect(canaryFor("abc")).not.toBe(canaryFor("abd"));
   });
-})
+});
 
 /**
  * A build that says "set CORPUS_REPO_TOKEN" when you believe you have is four indistinguishable
@@ -129,9 +147,7 @@ describe("describeCorpusEnv", () => {
 
   it("distinguishes not set from set but empty", () => {
     expect(DESCRIBE({})).toContain("CORPUS_REPO_TOKEN: not set");
-    expect(DESCRIBE({ CORPUS_REPO_TOKEN: "   " })).toContain(
-      "CORPUS_REPO_TOKEN: set but EMPTY",
-    );
+    expect(DESCRIBE({ CORPUS_REPO_TOKEN: "   " })).toContain("CORPUS_REPO_TOKEN: set but EMPTY");
   });
 
   it("reports the length of a present token, never the token", () => {

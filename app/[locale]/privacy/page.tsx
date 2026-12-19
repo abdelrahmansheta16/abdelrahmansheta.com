@@ -37,13 +37,18 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
       <main id="content" className="flex-1">
         <article className="relative isolate mx-auto max-w-3xl overflow-hidden px-5 py-14">
           <ProseMesh />
-          <h1 className="grad-text text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+          <h1 className="grad-text text-3xl font-semibold tracking-tight sm:text-4xl">
+            {t("title")}
+          </h1>
 
           <section className="mt-8">
             <h2 className="text-lg font-medium">{t("updated")}</h2>
             <p className="mt-2 text-muted">{t("controller")}</p>
             <p className="mt-2 text-muted">
-              <a className="text-accent hover:underline" href={`mailto:${corpus.links.legal_email}`}>
+              <a
+                className="text-accent hover:underline"
+                href={`mailto:${corpus.links.legal_email}`}
+              >
                 <bdi className="latin">{corpus.links.legal_email}</bdi>
               </a>
             </p>
@@ -96,7 +101,10 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
             <h2 className="text-lg font-medium">{t("erasureTitle")}</h2>
             <p className="mt-2 text-muted">
               {t("erasureBefore")}{" "}
-              <a className="text-accent hover:underline" href={`mailto:${corpus.links.legal_email}`}>
+              <a
+                className="text-accent hover:underline"
+                href={`mailto:${corpus.links.legal_email}`}
+              >
                 <bdi className="latin">{corpus.links.legal_email}</bdi>
               </a>{" "}
               {t("erasureAfter")}

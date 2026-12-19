@@ -4,7 +4,12 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ElevenLabsVoiceSession } from "@/lib/voice/elevenlabs";
-import type { SessionGrant, TranscriptEvent, VoiceMode, VoiceStatus } from "@/lib/voice/VoiceSession";
+import type {
+  SessionGrant,
+  TranscriptEvent,
+  VoiceMode,
+  VoiceStatus,
+} from "@/lib/voice/VoiceSession";
 
 type Handlers = Record<string, (...args: unknown[]) => unknown>;
 
@@ -87,7 +92,11 @@ describe("ElevenLabsVoiceSession", () => {
     session.on("transcript", (event) => events.push(event));
     await session.start(GRANT, { locale: "en", mic: fakeMic, tools: {} });
 
-    handlers().onMessage({ message: "أنا عملت deploy للـ backend بتاع كرافيت", role: "agent", source: "ai" });
+    handlers().onMessage({
+      message: "أنا عملت deploy للـ backend بتاع كرافيت",
+      role: "agent",
+      source: "ai",
+    });
     handlers().onMessage({ message: "Where can you work?", role: "user", source: "user" });
 
     expect(events[0]).toMatchObject({ role: "agent", lang: "ar", final: true });
@@ -99,7 +108,10 @@ describe("ElevenLabsVoiceSession", () => {
     session.on("toolCall", (call) => call.respond(`ack:${call.name}`));
     await session.start(GRANT, { locale: "en", mic: fakeMic, tools: {} });
 
-    const clientTools = captured.options?.clientTools as Record<string, (p: unknown) => Promise<string>>;
+    const clientTools = captured.options?.clientTools as Record<
+      string,
+      (p: unknown) => Promise<string>
+    >;
     await expect(clientTools.show_project({ slug: "rafeeq" })).resolves.toBe("ack:show_project");
   });
 
@@ -133,7 +145,9 @@ describe("ElevenLabsVoiceSession", () => {
     });
     const errors: Error[] = [];
     session.on("error", (error) => errors.push(error));
-    await expect(session.start(GRANT, { locale: "en", mic: fakeMic, tools: {} })).rejects.toThrow("token rejected");
+    await expect(session.start(GRANT, { locale: "en", mic: fakeMic, tools: {} })).rejects.toThrow(
+      "token rejected",
+    );
     expect(errors[0]?.message).toBe("token rejected");
   });
 });

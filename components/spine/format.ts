@@ -9,6 +9,11 @@ export function formatYearMonth(value: string, locale: string): string {
   return new Intl.DateTimeFormat(tag, { month: "short", year: "numeric" }).format(date);
 }
 
-export function formatRange(start: string, end: string | null, locale: string, presentLabel: string) {
+export function formatRange(
+  start: string,
+  end: string | null,
+  locale: string,
+  presentLabel: string,
+) {
   return `${formatYearMonth(start, locale)} – ${end ? formatYearMonth(end, locale) : presentLabel}`;
 }

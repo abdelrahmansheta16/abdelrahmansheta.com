@@ -88,7 +88,8 @@ async function postJson<T>(url: string, body: unknown): Promise<ApiResult<T>> {
   } catch {
     payload = null;
   }
-  const record = typeof payload === "object" && payload !== null ? (payload as Record<string, unknown>) : {};
+  const record =
+    typeof payload === "object" && payload !== null ? (payload as Record<string, unknown>) : {};
   if (!response.ok || record.ok === false) return { ok: false, reason: toReason(record.reason) };
   return { ok: true, value: record as T };
 }

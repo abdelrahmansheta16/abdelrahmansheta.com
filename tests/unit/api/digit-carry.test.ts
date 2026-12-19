@@ -8,7 +8,12 @@
  * defect lives precisely in the handoff between the two — a stub guard cannot show it.
  */
 import { describe, expect, it } from "vitest";
-import { CORPUS_PLACEHOLDER, runBrain, type BrainCorpus, type BrainEvent } from "@/lib/brain/adapter";
+import {
+  CORPUS_PLACEHOLDER,
+  runBrain,
+  type BrainCorpus,
+  type BrainEvent,
+} from "@/lib/brain/adapter";
 import { createGuard } from "@/lib/brain/guard";
 import type {
   ChatMessage,

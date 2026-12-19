@@ -20,7 +20,8 @@ export async function preflight(
   if (db === null) return { ok: false, reason: "unavailable", status: 503 };
 
   const sessionId = typeof body.sessionId === "string" ? body.sessionId : null;
-  if (sessionId === null || sessionId === "") return { ok: false, reason: "no_session", status: 400 };
+  if (sessionId === null || sessionId === "")
+    return { ok: false, reason: "no_session", status: 400 };
 
   const session = await getSessionById(db, sessionId);
   if (session === null) return { ok: false, reason: "no_session", status: 400 };

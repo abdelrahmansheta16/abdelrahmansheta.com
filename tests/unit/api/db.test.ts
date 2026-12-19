@@ -21,8 +21,12 @@ import {
 
 type RpcResult = { data: unknown; error: unknown };
 
-function rpcClient(handler: (fn: string, args: unknown) => RpcResult | Promise<RpcResult>): SupabaseClient {
-  return { rpc: (fn: string, args: unknown) => Promise.resolve(handler(fn, args)) } as unknown as SupabaseClient;
+function rpcClient(
+  handler: (fn: string, args: unknown) => RpcResult | Promise<RpcResult>,
+): SupabaseClient {
+  return {
+    rpc: (fn: string, args: unknown) => Promise.resolve(handler(fn, args)),
+  } as unknown as SupabaseClient;
 }
 
 const throwingClient = (): SupabaseClient =>
@@ -50,7 +54,9 @@ const session = (overrides: Partial<SessionRow> = {}): SessionRow => ({
 
 describe("reserveVoiceSession", () => {
   it("passes the caps arguments straight through to SQL", async () => {
-    const rpc = vi.fn().mockResolvedValue({ data: [{ session_id: "s1", reason: null }], error: null });
+    const rpc = vi
+      .fn()
+      .mockResolvedValue({ data: [{ session_id: "s1", reason: null }], error: null });
     const db = { rpc } as unknown as SupabaseClient;
     const result = await reserveVoiceSession(db, {
       ipHash: "iphash",
@@ -70,7 +76,9 @@ describe("reserveVoiceSession", () => {
   it("surfaces each rejection reason verbatim", async () => {
     for (const reason of ["killed", "capped_global", "capped_visitor"] as const) {
       const db = rpcClient(() => ({ data: [{ session_id: null, reason }], error: null }));
-      await expect(reserveVoiceSession(db, { ipHash: "i", visitorHash: null, locale: "en" })).resolves.toEqual({
+      await expect(
+        reserveVoiceSession(db, { ipHash: "i", visitorHash: null, locale: "en" }),
+      ).resolves.toEqual({
         ok: false,
         reason,
       });
@@ -86,7 +94,9 @@ describe("reserveVoiceSession", () => {
       throwingClient(),
     ];
     for (const db of cases) {
-      await expect(reserveVoiceSession(db, { ipHash: "i", visitorHash: null, locale: "en" })).resolves.toEqual({
+      await expect(
+        reserveVoiceSession(db, { ipHash: "i", visitorHash: null, locale: "en" }),
+      ).resolves.toEqual({
         ok: false,
         reason: "unavailable",
       });
@@ -95,14 +105,18 @@ describe("reserveVoiceSession", () => {
 
   it("accepts a single row as well as an array", async () => {
     const db = rpcClient(() => ({ data: { session_id: "s2", reason: null }, error: null }));
-    await expect(reserveVoiceSession(db, { ipHash: "i", visitorHash: null, locale: "en" })).resolves.toEqual({
+    await expect(
+      reserveVoiceSession(db, { ipHash: "i", visitorHash: null, locale: "en" }),
+    ).resolves.toEqual({
       ok: true,
       sessionId: "s2",
     });
   });
 
   it("defaults the reservation to 240 seconds", async () => {
-    const rpc = vi.fn().mockResolvedValue({ data: [{ session_id: "s", reason: null }], error: null });
+    const rpc = vi
+      .fn()
+      .mockResolvedValue({ data: [{ session_id: "s", reason: null }], error: null });
     await reserveVoiceSession({ rpc } as unknown as SupabaseClient, {
       ipHash: "i",
       visitorHash: null,
@@ -130,11 +144,14 @@ describe("settleVoiceSession", () => {
 
   it("returns 0 on error or throw", async () => {
     await expect(
-      settleVoiceSession(rpcClient(() => ({ data: null, error: { message: "x" } })), {
-        sessionId: "s",
-        durationSec: 10,
-        costUsd: 0,
-      }),
+      settleVoiceSession(
+        rpcClient(() => ({ data: null, error: { message: "x" } })),
+        {
+          sessionId: "s",
+          durationSec: 10,
+          costUsd: 0,
+        },
+      ),
     ).resolves.toBe(0);
     await expect(
       settleVoiceSession(throwingClient(), { sessionId: "s", durationSec: 10, costUsd: 0 }),
@@ -144,15 +161,33 @@ describe("settleVoiceSession", () => {
 
 describe("canSendEmail", () => {
   it("only sends on an explicit true", async () => {
-    await expect(canSendEmail(rpcClient(() => ({ data: true, error: null })), "message")).resolves.toBe(true);
-    await expect(canSendEmail(rpcClient(() => ({ data: false, error: null })), "message")).resolves.toBe(false);
-    await expect(canSendEmail(rpcClient(() => ({ data: null, error: null })), "message")).resolves.toBe(false);
+    await expect(
+      canSendEmail(
+        rpcClient(() => ({ data: true, error: null })),
+        "message",
+      ),
+    ).resolves.toBe(true);
+    await expect(
+      canSendEmail(
+        rpcClient(() => ({ data: false, error: null })),
+        "message",
+      ),
+    ).resolves.toBe(false);
+    await expect(
+      canSendEmail(
+        rpcClient(() => ({ data: null, error: null })),
+        "message",
+      ),
+    ).resolves.toBe(false);
   });
 
   it("fails closed when the database is unreachable — an uncounted e-mail is an uncapped one", async () => {
     await expect(canSendEmail(throwingClient(), "summary")).resolves.toBe(false);
     await expect(
-      canSendEmail(rpcClient(() => ({ data: true, error: { message: "down" } })), "summary"),
+      canSendEmail(
+        rpcClient(() => ({ data: true, error: { message: "down" } })),
+        "summary",
+      ),
     ).resolves.toBe(false);
   });
 });
@@ -162,17 +197,31 @@ describe("housekeeping wrappers", () => {
     await expect(closeStaleSessions(rpcClient(() => ({ data: 3, error: null })))).resolves.toBe(3);
     await expect(purgeExpired(rpcClient(() => ({ data: 12, error: null })))).resolves.toBe(12);
     await expect(closeStaleSessions(throwingClient())).resolves.toBe(0);
-    await expect(purgeExpired(rpcClient(() => ({ data: null, error: { message: "x" } })))).resolves.toBe(0);
+    await expect(
+      purgeExpired(rpcClient(() => ({ data: null, error: { message: "x" } }))),
+    ).resolves.toBe(0);
   });
 });
 
 describe("applySpendRules", () => {
   it("passes month-to-date through and narrows the outcome", async () => {
     const rpc = vi.fn().mockResolvedValue({ data: "capped_540", error: null });
-    await expect(applySpendRules({ rpc } as unknown as SupabaseClient, 27.4)).resolves.toBe("capped_540");
+    await expect(applySpendRules({ rpc } as unknown as SupabaseClient, 27.4)).resolves.toBe(
+      "capped_540",
+    );
     expect(rpc).toHaveBeenCalledWith("apply_spend_rules", { p_month_to_date: 27.4 });
-    await expect(applySpendRules(rpcClient(() => ({ data: "voice_off", error: null })), 31)).resolves.toBe("voice_off");
-    await expect(applySpendRules(rpcClient(() => ({ data: "nonsense", error: null })), 1)).resolves.toBe("normal");
+    await expect(
+      applySpendRules(
+        rpcClient(() => ({ data: "voice_off", error: null })),
+        31,
+      ),
+    ).resolves.toBe("voice_off");
+    await expect(
+      applySpendRules(
+        rpcClient(() => ({ data: "nonsense", error: null })),
+        1,
+      ),
+    ).resolves.toBe("normal");
     await expect(applySpendRules(throwingClient(), 1)).resolves.toBe("normal");
   });
 });
@@ -239,13 +288,17 @@ describe("consumeRateSlot", () => {
 
   it("allows and records a request under the limit", async () => {
     const insert = vi.fn().mockResolvedValue({ error: null });
-    await expect(consumeRateSlot(countingClient(59, insert), "chat", "iphash", 60)).resolves.toBe(true);
+    await expect(consumeRateSlot(countingClient(59, insert), "chat", "iphash", 60)).resolves.toBe(
+      true,
+    );
     expect(insert).toHaveBeenCalledWith({ kind: "chat", ip_hash: "iphash" });
   });
 
   it("refuses at the limit and does not record another", async () => {
     const insert = vi.fn();
-    await expect(consumeRateSlot(countingClient(60, insert), "chat", "iphash", 60)).resolves.toBe(false);
+    await expect(consumeRateSlot(countingClient(60, insert), "chat", "iphash", 60)).resolves.toBe(
+      false,
+    );
     expect(insert).not.toHaveBeenCalled();
   });
 
@@ -263,21 +316,31 @@ describe("consumeRateSlot", () => {
 describe("session helpers", () => {
   it("treats a session older than 24 hours as expired", () => {
     expect(isSessionFresh(session())).toBe(true);
-    expect(isSessionFresh(session({ started_at: new Date(Date.now() - 25 * 3600_000).toISOString() }))).toBe(false);
+    expect(
+      isSessionFresh(session({ started_at: new Date(Date.now() - 25 * 3600_000).toISOString() })),
+    ).toBe(false);
     expect(isSessionFresh(session({ started_at: "not a date" }))).toBe(false);
   });
 
   it("maps a row onto SessionFlags, and a missing row onto safe defaults", () => {
-    expect(toSessionFlags(session({ lead_captured: true, locale_initial: "ar" }), "voice")).toMatchObject({
+    expect(
+      toSessionFlags(session({ lead_captured: true, locale_initial: "ar" }), "voice"),
+    ).toMatchObject({
       sessionId: "s1",
       langHint: "ar",
       leadCaptured: true,
       greetingPlayed: true,
     });
-    expect(toSessionFlags(null, "text")).toMatchObject({ sessionId: null, langHint: "en", guardHits: 0 });
+    expect(toSessionFlags(null, "text")).toMatchObject({
+      sessionId: null,
+      langHint: "en",
+      guardHits: 0,
+    });
   });
 
   it("reads greeting_played=false out of the flags blob (invariant 10)", () => {
-    expect(toSessionFlags(session({ flags: { greeting_played: false } }), "voice").greetingPlayed).toBe(false);
+    expect(
+      toSessionFlags(session({ flags: { greeting_played: false } }), "voice").greetingPlayed,
+    ).toBe(false);
   });
 });

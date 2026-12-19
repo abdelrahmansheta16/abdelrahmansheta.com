@@ -7,7 +7,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useChat } from "@ai-sdk/react";
-import { DefaultChatTransport, lastAssistantMessageIsCompleteWithToolCalls, type UIMessage } from "ai";
+import {
+  DefaultChatTransport,
+  lastAssistantMessageIsCompleteWithToolCalls,
+  type UIMessage,
+} from "ai";
 import type { Locale } from "@/lib/tools/schema";
 import type { ConsoleCorpus } from "@/components/console/types";
 import type { Bilingual } from "@/components/console/strings";
@@ -46,7 +50,8 @@ function mmss(seconds: number): string {
 }
 
 function newMessage(role: "user" | "assistant", parts: UIMessage["parts"]): UIMessage {
-  const id = typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}`;
+  const id =
+    typeof crypto !== "undefined" && "randomUUID" in crypto ? crypto.randomUUID() : `${Date.now()}`;
   return { id, role, parts };
 }
 
@@ -123,7 +128,11 @@ export default function Console({
       const outcome = reduceToolCall(toolCall.toolName, toolCall.input);
       for (const effect of outcome.effects) applyEffect(effect, onLocaleEffect);
       // Not awaited on purpose: awaiting inside onToolCall deadlocks the automatic resubmit.
-      void addToolOutput({ tool: toolCall.toolName, toolCallId: toolCall.toolCallId, output: outcome.output });
+      void addToolOutput({
+        tool: toolCall.toolName,
+        toolCallId: toolCall.toolCallId,
+        output: outcome.output,
+      });
     },
   });
 
@@ -201,7 +210,8 @@ export default function Console({
   useEffect(() => {
     const vv = typeof window === "undefined" ? undefined : window.visualViewport;
     if (!open || !vv) return;
-    const sync = () => setKeyboardInset(Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)));
+    const sync = () =>
+      setKeyboardInset(Math.max(0, window.innerHeight - (vv.height + vv.offsetTop)));
     sync();
     vv.addEventListener("resize", sync);
     vv.addEventListener("scroll", sync);
@@ -230,10 +240,10 @@ export default function Console({
    */
   const sessionCode = getSessionId();
 
-
   const orbState: OrbState = useMemo(() => {
     if (!voiceEnabled()) return "text-only";
-    if (voice.blockedReason === "capped_global" || voice.blockedReason === "capped_visitor") return "capped";
+    if (voice.blockedReason === "capped_global" || voice.blockedReason === "capped_visitor")
+      return "capped";
     if (voice.status === "error" || error) return "error";
     if (voice.muted && voice.status === "connected") return "muted";
     if (voice.status === "connecting" || voice.status === "requesting_mic") return "connecting";
@@ -310,7 +320,9 @@ export default function Console({
           getOutputLevel={voice.getOutputLevel}
         />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-xs font-semibold uppercase tracking-wide opacity-60">{t("badge", locale)}</p>
+          <p className="truncate text-xs font-semibold uppercase tracking-wide opacity-60">
+            {t("badge", locale)}
+          </p>
           <p className="truncate text-sm">{stateLabel}</p>
           {voiceActive ? (
             <p className="text-xs tabular-nums opacity-60" aria-label={t("sessionMeter", locale)}>
@@ -357,7 +369,11 @@ export default function Console({
         </p>
       ) : null}
       {voice.inAppBrowser ? (
-        <InAppBrowserSheet uaClass={voice.inAppBrowser} locale={locale} onDismiss={voice.dismissInAppSheet} />
+        <InAppBrowserSheet
+          uaClass={voice.inAppBrowser}
+          locale={locale}
+          onDismiss={voice.dismissInAppSheet}
+        />
       ) : null}
 
       <PromptBar
@@ -391,7 +407,6 @@ export default function Console({
         }}
         consentLine={consent[locale]}
       />
-
     </div>
   );
 }

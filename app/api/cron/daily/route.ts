@@ -58,7 +58,8 @@ async function run(request: Request): Promise<Response> {
 
   // "unreadable" is louder than "$0.00" — a digest that says zero when the ledger is down reads
   // like a quiet month rather than a broken control.
-  const mtd = report.month_to_date_usd === null ? "unreadable" : `$${report.month_to_date_usd.toFixed(2)}`;
+  const mtd =
+    report.month_to_date_usd === null ? "unreadable" : `$${report.month_to_date_usd.toFixed(2)}`;
 
   const owner = process.env.OWNER_EMAIL ?? "";
   if (owner !== "" && (await canSendEmail(db, "digest"))) {

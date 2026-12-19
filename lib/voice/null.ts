@@ -27,7 +27,10 @@ export class NullVoiceSession implements VoiceSession {
 
   constructor(private readonly reason: NullReason = "voice_unavailable") {}
 
-  async start(_grant: SessionGrant, _opts: { locale: Locale; mic: MediaStream; tools: ToolHandlers }): Promise<void> {
+  async start(
+    _grant: SessionGrant,
+    _opts: { locale: Locale; mic: MediaStream; tools: ToolHandlers },
+  ): Promise<void> {
     void _grant;
     void _opts;
     const error = new NullVoiceSessionError(this.reason);

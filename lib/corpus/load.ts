@@ -139,17 +139,37 @@ async function listOptional(
 export async function loadCorpus(dir: string): Promise<LoadResult> {
   const warnings: string[] = [];
 
-  const profile = parseWith(ProfileSchema, await readJson(dir, "facts/profile.json"), "facts/profile.json");
+  const profile = parseWith(
+    ProfileSchema,
+    await readJson(dir, "facts/profile.json"),
+    "facts/profile.json",
+  );
   const proofPoints = parseWith(
     ProofPointSchema.array(),
     await readJson(dir, "facts/proof_points.json"),
     "facts/proof_points.json",
   );
-  const logistics = parseWith(LogisticsSchema, await readYaml(dir, "facts/logistics.yaml"), "facts/logistics.yaml");
+  const logistics = parseWith(
+    LogisticsSchema,
+    await readYaml(dir, "facts/logistics.yaml"),
+    "facts/logistics.yaml",
+  );
   const links = parseWith(LinksSchema, await readYaml(dir, "facts/links.yaml"), "facts/links.yaml");
-  const redlines = parseWith(RedlineSchema.array(), await readYaml(dir, "policy/redlines.yaml"), "policy/redlines.yaml");
-  const topics = parseWith(TopicsSchema, await readYaml(dir, "policy/topics.yaml"), "policy/topics.yaml");
-  const faq = parseWith(FaqSchema.array(), await readYaml(dir, "faq/recruiter.yaml"), "faq/recruiter.yaml");
+  const redlines = parseWith(
+    RedlineSchema.array(),
+    await readYaml(dir, "policy/redlines.yaml"),
+    "policy/redlines.yaml",
+  );
+  const topics = parseWith(
+    TopicsSchema,
+    await readYaml(dir, "policy/topics.yaml"),
+    "policy/topics.yaml",
+  );
+  const faq = parseWith(
+    FaqSchema.array(),
+    await readYaml(dir, "faq/recruiter.yaml"),
+    "faq/recruiter.yaml",
+  );
   const pronunciation = parseWith(
     PronunciationSchema.array(),
     await readYaml(dir, "glossary/pronunciation.yaml"),

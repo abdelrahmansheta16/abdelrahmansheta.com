@@ -14,8 +14,20 @@
  */
 import { runBrain, type BrainEvent } from "@/lib/brain/adapter";
 import { createSseEncoder } from "@/lib/brain/sse";
-import { estimateUsd, loadFlags, recordGuardEvent, recordLlmCall, recordSpend } from "@/lib/brain/session";
-import { brainCorpus, guard, providers, ELEVENLABS_SYSTEM_TOOLS, CORPUS } from "@/app/api/_lib/brain";
+import {
+  estimateUsd,
+  loadFlags,
+  recordGuardEvent,
+  recordLlmCall,
+  recordSpend,
+} from "@/lib/brain/session";
+import {
+  brainCorpus,
+  guard,
+  providers,
+  ELEVENLABS_SYSTEM_TOOLS,
+  CORPUS,
+} from "@/app/api/_lib/brain";
 import { dbOrNull } from "@/app/api/_lib/db";
 import { fail, safeEqual } from "@/app/api/_lib/http";
 import type { ChatMessage, Usage } from "@/lib/brain/types";
@@ -38,7 +50,8 @@ function asMessages(value: unknown): ChatMessage[] | null {
     if (raw === null || typeof raw !== "object") return null;
     const m = raw as Record<string, unknown>;
     const role = m.role;
-    if (role !== "system" && role !== "user" && role !== "assistant" && role !== "tool") return null;
+    if (role !== "system" && role !== "user" && role !== "assistant" && role !== "tool")
+      return null;
     out.push({
       role,
       content: typeof m.content === "string" ? m.content : null,
@@ -77,7 +90,9 @@ export async function POST(request: Request): Promise<Response> {
 
   // The provider is aborted when the visitor barges in and ElevenLabs closes the request.
   const abort = new AbortController();
-  request.signal.addEventListener("abort", () => { abort.abort(); });
+  request.signal.addEventListener("abort", () => {
+    abort.abort();
+  });
 
   const startedAt = Date.now();
   let ttftMs: number | null = null;
@@ -89,7 +104,9 @@ export async function POST(request: Request): Promise<Response> {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const te = new TextEncoder();
-      const send = (chunk: string): void => { controller.enqueue(te.encode(chunk)); };
+      const send = (chunk: string): void => {
+        controller.enqueue(te.encode(chunk));
+      };
 
       send(encoder.start());
       try {

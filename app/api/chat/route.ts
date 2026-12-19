@@ -12,10 +12,24 @@
 import { createUIMessageStream, createUIMessageStreamResponse, convertToModelMessages } from "ai";
 import type { UIMessage } from "ai";
 import { runBrain } from "@/lib/brain/adapter";
-import { estimateUsd, loadFlags, recordGuardEvent, recordLlmCall, recordSpend, recordTurn } from "@/lib/brain/session";
+import {
+  estimateUsd,
+  loadFlags,
+  recordGuardEvent,
+  recordLlmCall,
+  recordSpend,
+  recordTurn,
+} from "@/lib/brain/session";
 import { brainCorpus, guard, providers, CORPUS } from "@/app/api/_lib/brain";
 import { dbOrNull } from "@/app/api/_lib/db";
-import { fail, ipHash, isHuman, visitorHash, verifyVisitorCookie, VISITOR_COOKIE } from "@/app/api/_lib/http";
+import {
+  fail,
+  ipHash,
+  isHuman,
+  visitorHash,
+  verifyVisitorCookie,
+  VISITOR_COOKIE,
+} from "@/app/api/_lib/http";
 import { consumeRateSlot, createTextSession } from "@/lib/db/queries";
 import { LOCALES, type Locale } from "@/lib/tools/schema";
 import { boundHistory, toChatMessages } from "@/app/api/_lib/messages";
@@ -62,12 +76,14 @@ export async function POST(request: Request): Promise<Response> {
 
   const db = dbOrNull();
   const ip = ipHash(request);
-  if (!(await consumeRateSlot(db, "chat", ip, DAILY_MESSAGE_LIMIT))) return fail("rate_limited", 429);
+  if (!(await consumeRateSlot(db, "chat", ip, DAILY_MESSAGE_LIMIT)))
+    return fail("rate_limited", 429);
 
   const locale = localeOf(body.locale);
 
   // First message of a conversation creates the session row (consent_at is set by the insert).
-  let sessionId = typeof body.sessionId === "string" && body.sessionId !== "" ? body.sessionId : null;
+  let sessionId =
+    typeof body.sessionId === "string" && body.sessionId !== "" ? body.sessionId : null;
   if (sessionId === null && db !== null) {
     const cookie = request.headers
       .get("cookie")
@@ -107,7 +123,8 @@ export async function POST(request: Request): Promise<Response> {
   for (let i = history.length - 1; i >= 0; i -= 1) {
     const m = history[i];
     if (m === undefined || m.role === "user") break;
-    if (m.role === "assistant" && m.tool_calls !== undefined && m.tool_calls.length > 0) toolRounds += 1;
+    if (m.role === "assistant" && m.tool_calls !== undefined && m.tool_calls.length > 0)
+      toolRounds += 1;
   }
   const suppressTools = toolRounds >= MAX_TOOL_ROUNDS;
 

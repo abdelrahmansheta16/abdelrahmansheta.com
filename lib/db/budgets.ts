@@ -8,8 +8,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 export type ReserveRejection = "killed" | "capped_global" | "capped_visitor" | "unavailable";
 
 export type ReserveResult =
-  | { ok: true; sessionId: string }
-  | { ok: false; reason: ReserveRejection };
+  { ok: true; sessionId: string } | { ok: false; reason: ReserveRejection };
 
 export type EmailKind = "message" | "lead" | "summary" | "digest" | "alert";
 
@@ -42,7 +41,10 @@ export async function reserveVoiceSession(
     if (row === null || row === undefined) return { ok: false, reason: "unavailable" };
 
     if (row.reason !== null && row.reason !== undefined) {
-      return { ok: false, reason: REJECTIONS.has(row.reason) ? (row.reason as ReserveRejection) : "unavailable" };
+      return {
+        ok: false,
+        reason: REJECTIONS.has(row.reason) ? (row.reason as ReserveRejection) : "unavailable",
+      };
     }
     if (row.session_id === null) return { ok: false, reason: "unavailable" };
     return { ok: true, sessionId: row.session_id };

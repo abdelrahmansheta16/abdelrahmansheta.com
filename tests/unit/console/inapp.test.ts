@@ -34,12 +34,14 @@ describe("classifyUa", () => {
   });
 
   it("detects generic webviews", () => {
-    expect(classifyUa("Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP1A; wv) AppleWebKit/537.36")).toBe(
-      "android_webview",
-    );
-    expect(classifyUa("Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148")).toBe(
-      "ios_webview",
-    );
+    expect(
+      classifyUa("Mozilla/5.0 (Linux; Android 14; Pixel 8 Build/AP1A; wv) AppleWebKit/537.36"),
+    ).toBe("android_webview");
+    expect(
+      classifyUa(
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148",
+      ),
+    ).toBe("ios_webview");
   });
 
   it("marks everything but a real browser as in-app", () => {

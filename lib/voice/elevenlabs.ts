@@ -69,7 +69,10 @@ export class ElevenLabsVoiceSession implements VoiceSession {
 
   constructor(private readonly load: ConversationLoader = defaultLoader) {}
 
-  async start(grant: SessionGrant, opts: { locale: Locale; mic: MediaStream; tools: ToolHandlers }): Promise<void> {
+  async start(
+    grant: SessionGrant,
+    opts: { locale: Locale; mic: MediaStream; tools: ToolHandlers },
+  ): Promise<void> {
     this.mic = opts.mic;
     this.startedAt = Date.now();
     this.emitter.emit("status", "connecting");
@@ -100,7 +103,15 @@ export class ElevenLabsVoiceSession implements VoiceSession {
           const mapped = mapStatus(status);
           if (mapped) this.emitter.emit("status", mapped);
         },
-        onMessage: ({ message, role, source }: { message: string; role?: string; source?: string }) => {
+        onMessage: ({
+          message,
+          role,
+          source,
+        }: {
+          message: string;
+          role?: string;
+          source?: string;
+        }) => {
           const who = role ?? source;
           this.emitter.emit("transcript", {
             role: who === "user" ? "user" : "agent",
@@ -111,7 +122,11 @@ export class ElevenLabsVoiceSession implements VoiceSession {
           // ElevenLabs has no "thinking" mode; the gap after a final user turn is exactly that.
           if (who === "user") this.emitter.emit("mode", "thinking");
         },
-        onAgentResponseCorrection: ({ corrected_agent_response }: { corrected_agent_response?: string }) => {
+        onAgentResponseCorrection: ({
+          corrected_agent_response,
+        }: {
+          corrected_agent_response?: string;
+        }) => {
           if (!corrected_agent_response) return;
           this.emitter.emit("transcript", {
             role: "agent",

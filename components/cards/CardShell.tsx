@@ -47,13 +47,7 @@ export function CardButton({
   );
 }
 
-export function CardField({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
+export function CardField({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block text-xs">
       <span className="mb-1 block opacity-70">{label}</span>

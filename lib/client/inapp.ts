@@ -49,7 +49,11 @@ export function classifyUa(userAgent: string | undefined | null): UaClass {
   }
   // Generic webviews: iOS WKWebView omits "Safari"; Android reports the literal "; wv" token.
   if (/\bwv\b/.test(userAgent) && /Android/i.test(userAgent)) return "android_webview";
-  if (/\b(iPhone|iPad|iPod)\b/.test(userAgent) && /AppleWebKit/i.test(userAgent) && !/Safari/i.test(userAgent)) {
+  if (
+    /\b(iPhone|iPad|iPod)\b/.test(userAgent) &&
+    /AppleWebKit/i.test(userAgent) &&
+    !/Safari/i.test(userAgent)
+  ) {
     return "ios_webview";
   }
   return "browser";
@@ -64,11 +68,14 @@ export function osVersion(userAgent: string | undefined | null): string | undefi
   if (android) return `android ${android[1]}.${android[2] ?? "0"}`;
   const mac = /Mac OS X (\d+)[._](\d+)/.exec(userAgent);
   if (mac) return `macos ${mac[1]}.${mac[2]}`;
-  if (/Windows NT ([\d.]+)/.test(userAgent)) return `windows ${/Windows NT ([\d.]+)/.exec(userAgent)?.[1] ?? ""}`.trim();
+  if (/Windows NT ([\d.]+)/.test(userAgent))
+    return `windows ${/Windows NT ([\d.]+)/.exec(userAgent)?.[1] ?? ""}`.trim();
   return undefined;
 }
 
 /** Whether this runtime can even attempt a microphone capture. */
 export function hasMediaDevices(): boolean {
-  return typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function";
+  return (
+    typeof navigator !== "undefined" && typeof navigator.mediaDevices?.getUserMedia === "function"
+  );
 }

@@ -64,7 +64,19 @@ export function normaliseForMatch(text: string): string {
  * Lexicons. Everything below is stored in the normal form above.
  * ------------------------------------------------------------------ */
 
-const SPELLED_DIGITS_EN = ["zero", "oh", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"];
+const SPELLED_DIGITS_EN = [
+  "zero",
+  "oh",
+  "one",
+  "two",
+  "three",
+  "four",
+  "five",
+  "six",
+  "seven",
+  "eight",
+  "nine",
+];
 
 /** Masri digit words plus the MSA spellings a model may drift into. */
 const SPELLED_DIGITS_AR = [
@@ -113,7 +125,16 @@ const MONEY_WORDS = [
   "ريالات",
 ].map(normaliseForMatch);
 /** Magnitude words that make a bare number read as an amount for the salary rule. */
-const MAGNITUDE_WORDS = ["k", "thousand", "thousands", "million", "ألف", "آلاف", "الاف", "مليون"].map(normaliseForMatch);
+const MAGNITUDE_WORDS = [
+  "k",
+  "thousand",
+  "thousands",
+  "million",
+  "ألف",
+  "آلاف",
+  "الاف",
+  "مليون",
+].map(normaliseForMatch);
 
 const SALARY_LEXICON_SINGLE = [
   "salary",
@@ -309,7 +330,9 @@ function longestSpelledRun(tokens: readonly string[]): number {
   let run = 0;
   for (const token of tokens) {
     const bare =
-      token.length > 1 && token.startsWith("و") && SPELLED_DIGITS.has(token.slice(1)) ? token.slice(1) : token;
+      token.length > 1 && token.startsWith("و") && SPELLED_DIGITS.has(token.slice(1))
+        ? token.slice(1)
+        : token;
     if (SPELLED_DIGITS.has(bare)) {
       run += 1;
       if (run > best) best = run;
@@ -334,7 +357,9 @@ export function createGuard(config: GuardConfig): Guard {
   ]);
   const allowedMetrics = config.allowedMetrics.map(normaliseForMatch).filter(Boolean);
   /** Longest needle first so "99.95% uptime" masks before "99.95%". */
-  const allowSpans = [...allowedMetrics, ...allowedEmails, ...allowedEmailSpoken].sort((a, b) => b.length - a.length);
+  const allowSpans = [...allowedMetrics, ...allowedEmails, ...allowedEmailSpoken].sort(
+    (a, b) => b.length - a.length,
+  );
   const topics = config.topics.map(normaliseForMatch).filter(Boolean);
   const canary = normaliseForMatch(config.canary);
   const toolNames: readonly string[] = TOOL_NAMES;
@@ -369,9 +394,14 @@ export function createGuard(config: GuardConfig): Guard {
     }
   };
 
-  const hasEmail = (masked: string): boolean => EMAIL_RE.test(masked) || SPOKEN_EMAIL_RE.test(masked);
+  const hasEmail = (masked: string): boolean =>
+    EMAIL_RE.test(masked) || SPOKEN_EMAIL_RE.test(masked);
 
-  const hasSalary = (masked: string, tokens: readonly string[], lastUserTurn: string | undefined): boolean => {
+  const hasSalary = (
+    masked: string,
+    tokens: readonly string[],
+    lastUserTurn: string | undefined,
+  ): boolean => {
     const moneyIdx: number[] = [];
     tokens.forEach((t, i) => {
       if (looksLikeMoneyToken(t)) moneyIdx.push(i);
@@ -405,7 +435,8 @@ export function createGuard(config: GuardConfig): Guard {
     return false;
   };
 
-  const hasJobSeeking = (masked: string): boolean => JOB_SEEKING_PHRASES.some((p) => masked.includes(p));
+  const hasJobSeeking = (masked: string): boolean =>
+    JOB_SEEKING_PHRASES.some((p) => masked.includes(p));
 
   const hasJsonShape = (raw: string): boolean => {
     if (JSON_HEAD_RE.test(raw)) return true;
@@ -434,7 +465,8 @@ export function createGuard(config: GuardConfig): Guard {
       const spelledRun = longestSpelledRun(tokens);
       // Spelled digits count as digits for the carry; the exact values do not matter, only the length.
       const sentenceDigits = countableDigits(masked) + "0".repeat(Math.min(spelledRun, MAX_CARRY));
-      const digitCarry = sentenceDigits.length === 0 ? "" : (carryIn + sentenceDigits).slice(-MAX_CARRY);
+      const digitCarry =
+        sentenceDigits.length === 0 ? "" : (carryIn + sentenceDigits).slice(-MAX_CARRY);
 
       const block = (rule: GuardRule): GuardVerdict => ({
         ok: false,

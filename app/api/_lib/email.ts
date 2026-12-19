@@ -47,7 +47,12 @@ export async function send(input: {
   }
 }
 
-export function messageTemplate(input: { name: string; email: string; body: string; sessionId: string }): string {
+export function messageTemplate(input: {
+  name: string;
+  email: string;
+  body: string;
+  sessionId: string;
+}): string {
   return [
     "A visitor left a message on abdelrahmansheta.com.",
     "",

@@ -48,7 +48,8 @@ function firstJsonObject(text: string, from = 0): string | null {
 function parseObject(candidate: string): Record<string, unknown> | null {
   try {
     const parsed: unknown = JSON.parse(candidate);
-    if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed as Record<string, unknown>;
+    if (parsed && typeof parsed === "object" && !Array.isArray(parsed))
+      return parsed as Record<string, unknown>;
     return null;
   } catch {
     return null;
@@ -64,7 +65,10 @@ function toLeaked(obj: Record<string, unknown>): LeakedToolCall | null {
   const rawArgs = obj.arguments ?? obj.parameters ?? obj.args ?? obj.input ?? obj.tool_input ?? {};
   if (typeof rawArgs === "string") {
     // Some models double-encode; keep the string but make sure it is at least valid JSON.
-    return { name: name as ToolName, arguments: parseObject(rawArgs) ? rawArgs : JSON.stringify({}) };
+    return {
+      name: name as ToolName,
+      arguments: parseObject(rawArgs) ? rawArgs : JSON.stringify({}),
+    };
   }
   return { name: name as ToolName, arguments: JSON.stringify(rawArgs ?? {}) };
 }

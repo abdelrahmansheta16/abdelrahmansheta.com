@@ -29,7 +29,9 @@ describe("parseInline", () => {
   });
 
   it("degrades an unsafe link to literal text", () => {
-    expect(parseInline("[x](javascript:alert(1))")).toEqual([{ type: "text", value: "[x](javascript:alert(1))" }]);
+    expect(parseInline("[x](javascript:alert(1))")).toEqual([
+      { type: "text", value: "[x](javascript:alert(1))" },
+    ]);
   });
 
   it("keeps HTML as text", () => {

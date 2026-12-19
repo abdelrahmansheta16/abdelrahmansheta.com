@@ -53,7 +53,12 @@ export default function SummaryConsentCard({ locale }: { locale: Locale }) {
           />
         </CardField>
         <label className="flex items-start gap-2 text-xs">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
+          <input
+            type="checkbox"
+            checked={consent}
+            onChange={(e) => setConsent(e.target.checked)}
+            className="mt-0.5"
+          />
           <span>{t("summaryConsent", locale)}</span>
         </label>
         <input

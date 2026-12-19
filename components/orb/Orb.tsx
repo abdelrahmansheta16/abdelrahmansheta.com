@@ -6,7 +6,13 @@
  * of view and renders a single static frame under prefers-reduced-motion.
  */
 import { useEffect, useMemo, useRef } from "react";
-import { motion, useMotionValue, useTransform, useReducedMotion, type MotionValue } from "motion/react";
+import {
+  motion,
+  useMotionValue,
+  useTransform,
+  useReducedMotion,
+  type MotionValue,
+} from "motion/react";
 
 export type OrbState =
   | "idle"
@@ -48,7 +54,10 @@ export default function Orb({ state, size = 120, getInputLevel, getOutputLevel, 
   const source = levelSource(state);
 
   // Keep the getters in a ref so changing them never restarts the rAF loop.
-  const getters = useRef<Pick<OrbProps, "getInputLevel" | "getOutputLevel">>({ getInputLevel, getOutputLevel });
+  const getters = useRef<Pick<OrbProps, "getInputLevel" | "getOutputLevel">>({
+    getInputLevel,
+    getOutputLevel,
+  });
   useEffect(() => {
     getters.current = { getInputLevel, getOutputLevel };
   }, [getInputLevel, getOutputLevel]);
@@ -68,7 +77,8 @@ export default function Orb({ state, size = 120, getInputLevel, getOutputLevel, 
       raf = requestAnimationFrame(tick);
       if (!visible || now - last < FRAME_MS) return;
       last = now;
-      const read = source === "input" ? getters.current.getInputLevel : getters.current.getOutputLevel;
+      const read =
+        source === "input" ? getters.current.getInputLevel : getters.current.getOutputLevel;
       const raw = read ? read() : 0;
       const level = Number.isFinite(raw) ? Math.min(1, Math.max(0, raw)) : 0;
       // Asymmetric smoothing: jump to a peak, fall off gently, so speech reads as speech.

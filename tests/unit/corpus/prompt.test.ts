@@ -5,10 +5,19 @@ import { fileURLToPath } from "node:url";
 import { beforeAll, describe, expect, it } from "vitest";
 import { loadCorpus } from "@/lib/corpus/load";
 import type { CorpusSources } from "@/lib/corpus/load";
-import { CONSENT, DISCLOSURE, SECTION_HEADINGS, canaryFor, renderSystemPrompt } from "@/lib/corpus/prompt";
+import {
+  CONSENT,
+  DISCLOSURE,
+  SECTION_HEADINGS,
+  canaryFor,
+  renderSystemPrompt,
+} from "@/lib/corpus/prompt";
 import { TOOL_NAMES } from "@/lib/tools/schema";
 
-const EXAMPLE_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../knowledge.example");
+const EXAMPLE_DIR = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  "../../../knowledge.example",
+);
 
 let sources: CorpusSources;
 let prompt: string;
@@ -125,7 +134,8 @@ describe("CONSENT and DISCLOSURE", () => {
     expect(CONSENT.ar).toContain("سنغافورة");
     expect(CONSENT.ar).not.toContain("الصين");
     expect(CONSENT.ar).toContain("/privacy");
-    for (const fusha of ["سوف", "لماذا", "الذي", "نحن", "لا يوجد"]) expect(CONSENT.ar).not.toContain(fusha);
+    for (const fusha of ["سوف", "لماذا", "الذي", "نحن", "لا يوجد"])
+      expect(CONSENT.ar).not.toContain(fusha);
   });
 
   it("discloses the cloned voice in both languages", () => {

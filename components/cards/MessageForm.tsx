@@ -47,7 +47,12 @@ export default function MessageForm({ locale }: { locale: Locale }) {
         className="space-y-2"
       >
         <CardField label={`${t("yourName", locale)} (${t("optional", locale)})`}>
-          <input className={inputClass} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+          <input
+            className={inputClass}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            autoComplete="name"
+          />
         </CardField>
         <CardField label={`${t("yourEmail", locale)} (${t("optional", locale)})`}>
           <input

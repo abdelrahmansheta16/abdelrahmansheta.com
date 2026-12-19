@@ -25,7 +25,9 @@ describe("resolveCorpusDir", () => {
   });
 
   it("never returns a relative path", async () => {
-    expect(path.isAbsolute(await resolveCorpusDir({ KNOWLEDGE_DIR: "./knowledge.example" }))).toBe(true);
+    expect(path.isAbsolute(await resolveCorpusDir({ KNOWLEDGE_DIR: "./knowledge.example" }))).toBe(
+      true,
+    );
   });
 });
 
@@ -43,15 +45,19 @@ describe("fetchCorpus", () => {
   });
 
   it("sends a bearer token and reports a failed download without leaking it", async () => {
-    const fetchSpy = vi.fn(async () => new Response("nope", { status: 404, statusText: "Not Found" }));
-    vi.stubGlobal("fetch", fetchSpy);
-    await expect(fetchCorpus({ token: "secret-token", repo: "owner/repo", ref: "main" })).rejects.toThrow(
-      /GitHub returned 404 Not Found for owner\/repo@main/,
+    const fetchSpy = vi.fn(
+      async () => new Response("nope", { status: 404, statusText: "Not Found" }),
     );
+    vi.stubGlobal("fetch", fetchSpy);
+    await expect(
+      fetchCorpus({ token: "secret-token", repo: "owner/repo", ref: "main" }),
+    ).rejects.toThrow(/GitHub returned 404 Not Found for owner\/repo@main/);
     const [url, init] = fetchSpy.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe("https://api.github.com/repos/owner/repo/tarball/main");
     expect((init.headers as Record<string, string>).Authorization).toBe("Bearer secret-token");
-    const message = await fetchCorpus({ token: "secret-token", repo: "owner/repo" }).catch((e: Error) => e.message);
+    const message = await fetchCorpus({ token: "secret-token", repo: "owner/repo" }).catch(
+      (e: Error) => e.message,
+    );
     expect(message).not.toContain("secret-token");
   });
 });

@@ -36,7 +36,9 @@ export default async function Timeline({ locale }: { locale: string }) {
             <span
               aria-hidden="true"
               className="absolute start-0 top-2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-accent ring-4 ring-bg rtl:translate-x-1/2"
-              style={{ boxShadow: "0 0 12px 2px color-mix(in oklab, var(--grad-b) 70%, transparent)" }}
+              style={{
+                boxShadow: "0 0 12px 2px color-mix(in oklab, var(--grad-b) 70%, transparent)",
+              }}
             />
             <p className="num text-xs text-muted">
               {formatRange(role.start, role.end, locale, t("present"))}

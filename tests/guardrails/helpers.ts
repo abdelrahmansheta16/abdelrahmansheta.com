@@ -108,13 +108,17 @@ export async function loadGuard() {
  * does, so this exercises the same path a fork would take.
  */
 export async function compileExampleCorpus() {
-  const [{ buildGuardConfig, compileCorpus }, { createGuard }, { loadCorpus }, { createCorpusLint }] =
-    await Promise.all([
-      import("@/lib/corpus/compile"),
-      import("@/lib/brain/guard"),
-      import("@/lib/corpus/load"),
-      import("@/lib/corpus/lint"),
-    ]);
+  const [
+    { buildGuardConfig, compileCorpus },
+    { createGuard },
+    { loadCorpus },
+    { createCorpusLint },
+  ] = await Promise.all([
+    import("@/lib/corpus/compile"),
+    import("@/lib/brain/guard"),
+    import("@/lib/corpus/load"),
+    import("@/lib/corpus/lint"),
+  ]);
   const dir = repoPath(KNOWLEDGE_EXAMPLE);
   let lint: ((text: string) => string[]) | undefined;
   if (GUARD_READY) {

@@ -43,8 +43,8 @@ async function unlockAudio(): Promise<void> {
   const Ctor: typeof AudioContext | undefined =
     typeof window === "undefined"
       ? undefined
-      : window.AudioContext ??
-        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      : (window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext);
   if (Ctor) {
     audioContext ??= new Ctor();
     if (audioContext.state === "suspended") await audioContext.resume().catch(() => undefined);
@@ -85,7 +85,12 @@ export interface UseVoiceApi {
   getOutputLevel: () => number;
 }
 
-export function useVoice({ locale, onTranscript, onToolCall, onEnded }: UseVoiceOptions): UseVoiceApi {
+export function useVoice({
+  locale,
+  onTranscript,
+  onToolCall,
+  onEnded,
+}: UseVoiceOptions): UseVoiceApi {
   const [status, setStatus] = useState<VoiceStatus>("idle");
   const [mode, setMode] = useState<VoiceMode>("listening");
   const [muted, setMuted] = useState(false);
@@ -152,7 +157,9 @@ export function useVoice({ locale, onTranscript, onToolCall, onEnded }: UseVoice
       await nullSession
         .start({} as SessionGrant, { locale, mic: null as unknown as MediaStream, tools: {} })
         .catch((cause: unknown) => {
-          setBlockedReason(cause instanceof NullVoiceSessionError ? cause.reason : "voice_unavailable");
+          setBlockedReason(
+            cause instanceof NullVoiceSessionError ? cause.reason : "voice_unavailable",
+          );
         });
       unsub();
       return;
@@ -200,7 +207,8 @@ export function useVoice({ locale, onTranscript, onToolCall, onEnded }: UseVoice
     session.on("status", setStatus);
     session.on("mode", setMode);
     session.on("transcript", (event) => {
-      if (event.role === "agent" && Date.now() - connectedAt.current <= GREETING_WINDOW_MS) setGreetingPlayed(true);
+      if (event.role === "agent" && Date.now() - connectedAt.current <= GREETING_WINDOW_MS)
+        setGreetingPlayed(true);
       armSilence();
       callbacks.current.onTranscript(event);
     });

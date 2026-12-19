@@ -35,7 +35,10 @@ function readLocal(): Record<string, string> {
     const trimmed = line.trim();
     if (trimmed.length === 0 || trimmed.startsWith("#") || !trimmed.includes("=")) continue;
     const eq = trimmed.indexOf("=");
-    out[trimmed.slice(0, eq).trim()] = trimmed.slice(eq + 1).split("#")[0].trim();
+    out[trimmed.slice(0, eq).trim()] = trimmed
+      .slice(eq + 1)
+      .split("#")[0]
+      .trim();
   }
   return out;
 }

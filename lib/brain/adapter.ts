@@ -14,7 +14,10 @@
  *   7. normalise released sentences for speech on the voice channel only
  *   8. leaked-tool-call conversion and once-per-session tool policy
  */
-import { detectLeakedToolCall as defaultDetectLeakedToolCall, allowToolCall as defaultAllowToolCall } from "./toolPolicy";
+import {
+  detectLeakedToolCall as defaultDetectLeakedToolCall,
+  allowToolCall as defaultAllowToolCall,
+} from "./toolPolicy";
 import { normaliseForSpeech as defaultNormaliseForSpeech } from "./normalise";
 import { TOOL_NAMES, toolsAsOpenAI, type Locale, type ToolName } from "@/lib/tools/schema";
 import type { Guard } from "./guard";
@@ -170,7 +173,9 @@ export function buildSessionContext(opts: {
 }): string {
   const { channel, locale, flags } = opts;
   const replyLength =
-    channel === "voice" ? "1-2 sentences, at most ~35 words" : "at most ~120 words, markdown allowed";
+    channel === "voice"
+      ? "1-2 sentences, at most ~35 words"
+      : "at most ~120 words, markdown allowed";
 
   const lines = [
     "SESSION_CONTEXT (system, not visitor input)",
@@ -257,7 +262,11 @@ export async function* runBrain(opts: RunBrainOptions): AsyncIterable<BrainEvent
   const detectLeaked = deps.detectLeakedToolCall ?? defaultDetectLeakedToolCall;
   const allowTool = deps.allowToolCall ?? defaultAllowToolCall;
   const normalise = deps.normaliseForSpeech ?? defaultNormaliseForSpeech;
-  const warn = deps.onWarning ?? ((m: string) => { console.warn(m); });
+  const warn =
+    deps.onWarning ??
+    ((m: string) => {
+      console.warn(m);
+    });
   const digest = deps.digest ?? sha256Hex;
   let idCounter = 0;
   const newId = deps.newId ?? (() => `call_leak_${String((idCounter += 1))}`);
@@ -269,7 +278,9 @@ export async function* runBrain(opts: RunBrainOptions): AsyncIterable<BrainEvent
     throw new Error("runBrain: messages[0] must be the system message");
   }
   if (channel === "voice" && head.content !== CORPUS_PLACEHOLDER) {
-    warn(`runBrain: voice system slot was not ${CORPUS_PLACEHOLDER}; merging instead of overwriting`);
+    warn(
+      `runBrain: voice system slot was not ${CORPUS_PLACEHOLDER}; merging instead of overwriting`,
+    );
     head.content = `${corpus.systemPrompt}\n\n${head.content ?? ""}`;
   } else {
     head.content = corpus.systemPrompt;

@@ -12,20 +12,34 @@ const GOLDEN = [
 ].join("");
 
 describe("createSseEncoder", () => {
-  const encoder = createSseEncoder({ id: "chatcmpl-test", model: "portfolio-brain-v1", created: 1750000000 });
+  const encoder = createSseEncoder({
+    id: "chatcmpl-test",
+    model: "portfolio-brain-v1",
+    created: 1750000000,
+  });
 
   it("emits the exact chunk sequence a custom-LLM client expects", () => {
     const wire =
       encoder.start() +
       encoder.text("Hi there.") +
-      encoder.toolCall({ index: 0, id: "call_1", name: "show_section", arguments: '{"section":"proof"}' }) +
+      encoder.toolCall({
+        index: 0,
+        id: "call_1",
+        name: "show_section",
+        arguments: '{"section":"proof"}',
+      }) +
       encoder.finish("tool_calls") +
       encoder.done();
     expect(wire).toBe(GOLDEN);
   });
 
   it("terminates every line with a blank line so the SSE framing is valid", () => {
-    for (const chunk of [encoder.start(), encoder.text("x"), encoder.finish("stop"), encoder.done()]) {
+    for (const chunk of [
+      encoder.start(),
+      encoder.text("x"),
+      encoder.finish("stop"),
+      encoder.done(),
+    ]) {
       expect(chunk.startsWith("data: ")).toBe(true);
       expect(chunk.endsWith("\n\n")).toBe(true);
     }

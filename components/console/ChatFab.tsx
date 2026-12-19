@@ -105,14 +105,15 @@ export default function ChatFab({ label, hint }: ChatFabProps) {
     >
       <span className="relative flex h-11 w-11 items-center justify-center">
         {/* Decorative: the orb already carries an aria-label of its own, which would be read twice. */}
-        <span aria-hidden="true" className={reduced ? "" : "fab-pulse absolute inset-0 rounded-full"} />
+        <span
+          aria-hidden="true"
+          className={reduced ? "" : "fab-pulse absolute inset-0 rounded-full"}
+        />
         <span aria-hidden="true">
           <Orb state="idle" size={44} label="" />
         </span>
       </span>
-      {hint ? (
-        <span className="hidden text-sm font-medium text-fg sm:inline">{hint}</span>
-      ) : null}
+      {hint ? <span className="hidden text-sm font-medium text-fg sm:inline">{hint}</span> : null}
     </motion.button>
   );
 }

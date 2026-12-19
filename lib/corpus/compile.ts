@@ -39,18 +39,25 @@ interface NamedText {
 /** Fields that are read out loud, where digits must be spelled as words. */
 export function voiceFacingTexts(sources: CorpusSources): NamedText[] {
   const out: NamedText[] = [];
-  sources.fewshotEn.forEach((pair, i) => out.push({ label: `persona/fewshot_en.yaml[${i}].a`, text: pair.a }));
-  sources.fewshotMasri.forEach((pair, i) => out.push({ label: `persona/fewshot_masri.yaml[${i}].a`, text: pair.a }));
+  sources.fewshotEn.forEach((pair, i) =>
+    out.push({ label: `persona/fewshot_en.yaml[${i}].a`, text: pair.a }),
+  );
+  sources.fewshotMasri.forEach((pair, i) =>
+    out.push({ label: `persona/fewshot_masri.yaml[${i}].a`, text: pair.a }),
+  );
   for (const project of sources.projects) {
-    if (project.spoken_en) out.push({ label: `${project.file}:spoken_en`, text: project.spoken_en });
-    if (project.spoken_ar) out.push({ label: `${project.file}:spoken_ar`, text: project.spoken_ar });
+    if (project.spoken_en)
+      out.push({ label: `${project.file}:spoken_en`, text: project.spoken_en });
+    if (project.spoken_ar)
+      out.push({ label: `${project.file}:spoken_ar`, text: project.spoken_ar });
   }
   for (const story of sources.stories) {
     if (story.spoken_en) out.push({ label: `${story.file}:spoken_en`, text: story.spoken_en });
     if (story.spoken_ar) out.push({ label: `${story.file}:spoken_ar`, text: story.spoken_ar });
   }
   for (const opinion of sources.opinions) {
-    if (opinion.spoken_ar) out.push({ label: `${opinion.file}:spoken_ar`, text: opinion.spoken_ar });
+    if (opinion.spoken_ar)
+      out.push({ label: `${opinion.file}:spoken_ar`, text: opinion.spoken_ar });
   }
   return out;
 }
@@ -136,7 +143,9 @@ export function lintCorpus(
 
   for (const { label, text } of voiceFacingTexts(sources)) {
     for (const digits of findDigitHits(text)) {
-      failures.push(`${label}: voice-facing text contains the digits "${digits}"; spell numbers as words`);
+      failures.push(
+        `${label}: voice-facing text contains the digits "${digits}"; spell numbers as words`,
+      );
     }
   }
 
@@ -271,10 +280,14 @@ export async function compileCorpus(opts: CompileOptions): Promise<CompileResult
 
   const tokenEstimate = estimateTokens(systemPrompt);
   if (tokenEstimate > TOKEN_LIMIT) {
-    throw new Error(`system prompt is ${tokenEstimate} tokens, over the ${TOKEN_LIMIT} token limit`);
+    throw new Error(
+      `system prompt is ${tokenEstimate} tokens, over the ${TOKEN_LIMIT} token limit`,
+    );
   }
   if (tokenEstimate > TOKEN_WARN) {
-    warnings.push(`system prompt is ${tokenEstimate} tokens, over the ${TOKEN_WARN} warning threshold`);
+    warnings.push(
+      `system prompt is ${tokenEstimate} tokens, over the ${TOKEN_WARN} warning threshold`,
+    );
   }
 
   // Unfilled link fields become empty strings, and warn.

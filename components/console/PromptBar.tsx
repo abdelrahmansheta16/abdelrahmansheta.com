@@ -75,7 +75,12 @@ export default function PromptBar(props: PromptBarProps) {
           disabled={props.disabled || props.value.trim().length === 0}
           className="rounded-xl border border-black/15 p-2 disabled:opacity-40 dark:border-white/20"
         >
-          <svg viewBox="0 0 20 20" className="h-4 w-4 rtl:rotate-180" aria-hidden fill="currentColor">
+          <svg
+            viewBox="0 0 20 20"
+            className="h-4 w-4 rtl:rotate-180"
+            aria-hidden
+            fill="currentColor"
+          >
             <path d="M2 10 18 3l-5 7 5 7z" />
           </svg>
         </button>
@@ -100,7 +105,11 @@ export default function PromptBar(props: PromptBarProps) {
         ) : null}
       </form>
 
-      <div className="mt-2 flex items-center gap-1 pb-2" role="group" aria-label={t("languageLabel", locale)}>
+      <div
+        className="mt-2 flex items-center gap-1 pb-2"
+        role="group"
+        aria-label={t("languageLabel", locale)}
+      >
         {PILLS.map(({ pref, key }) => (
           <button
             key={pref}

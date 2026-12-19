@@ -11,7 +11,12 @@ import {
   recordSpend,
   recordTurn,
 } from "@/lib/brain/session";
-import { SUMMARY_FOOTER, leadTemplate, messageTemplate, summaryTemplate } from "@/app/api/_lib/email";
+import {
+  SUMMARY_FOOTER,
+  leadTemplate,
+  messageTemplate,
+  summaryTemplate,
+} from "@/app/api/_lib/email";
 import { toChatMessages } from "@/app/api/_lib/messages";
 
 describe("defaultFlags", () => {
@@ -61,7 +66,12 @@ describe("loadFlags", () => {
     } as unknown as SupabaseClient;
 
     const flags = await loadFlags(db, { sessionId: "s1", channel: "voice" });
-    expect(flags).toMatchObject({ sessionId: "s1", langHint: "ar", leadCaptured: true, guardHits: 2 });
+    expect(flags).toMatchObject({
+      sessionId: "s1",
+      langHint: "ar",
+      leadCaptured: true,
+      guardHits: 2,
+    });
     expect(flags.remainingSeconds).toBeGreaterThan(190);
     expect(flags.remainingSeconds).toBeLessThanOrEqual(200);
   });
@@ -87,15 +97,26 @@ describe("record* are best effort", () => {
   } as unknown as SupabaseClient;
 
   it("never throw into the stream", async () => {
-    await expect(recordTurn(exploding, { sessionId: "s", role: "agent", content: "x" })).resolves.toBeUndefined();
     await expect(
-      recordLlmCall(exploding, { sessionId: "s", provider: "deepseek", model: "m", channel: "voice" }),
+      recordTurn(exploding, { sessionId: "s", role: "agent", content: "x" }),
     ).resolves.toBeUndefined();
-    await expect(recordSpend(exploding, { sessionId: "s", vendor: "deepseek", kind: "k" })).resolves.toBeUndefined();
+    await expect(
+      recordLlmCall(exploding, {
+        sessionId: "s",
+        provider: "deepseek",
+        model: "m",
+        channel: "voice",
+      }),
+    ).resolves.toBeUndefined();
+    await expect(
+      recordSpend(exploding, { sessionId: "s", vendor: "deepseek", kind: "k" }),
+    ).resolves.toBeUndefined();
   });
 
   it("are no-ops without a database", async () => {
-    await expect(recordTurn(null, { sessionId: "s", role: "agent", content: "x" })).resolves.toBeUndefined();
+    await expect(
+      recordTurn(null, { sessionId: "s", role: "agent", content: "x" }),
+    ).resolves.toBeUndefined();
   });
 
   it("looks up the next turn index when one is not supplied", async () => {
@@ -104,7 +125,11 @@ describe("record* are best effort", () => {
       from: () => ({
         select: () => ({
           eq: () => ({
-            order: () => ({ limit: () => ({ maybeSingle: () => Promise.resolve({ data: { idx: 4 }, error: null }) }) }),
+            order: () => ({
+              limit: () => ({
+                maybeSingle: () => Promise.resolve({ data: { idx: 4 }, error: null }),
+              }),
+            }),
           }),
         }),
         upsert,
@@ -117,14 +142,26 @@ describe("record* are best effort", () => {
 
 describe("estimateUsd", () => {
   it("charges cache hits far less than misses", () => {
-    const hit = estimateUsd("deepseek", { cacheHitTokens: 40000, cacheMissTokens: 0, completionTokens: 0 });
-    const miss = estimateUsd("deepseek", { cacheHitTokens: 0, cacheMissTokens: 40000, completionTokens: 0 });
+    const hit = estimateUsd("deepseek", {
+      cacheHitTokens: 40000,
+      cacheMissTokens: 0,
+      completionTokens: 0,
+    });
+    const miss = estimateUsd("deepseek", {
+      cacheHitTokens: 0,
+      cacheMissTokens: 40000,
+      completionTokens: 0,
+    });
     expect(hit).toBeLessThan(miss);
     expect(hit).toBeGreaterThan(0);
   });
 
   it("keeps a warm 4-minute-style voice turn well under a cent on DeepSeek", () => {
-    const usd = estimateUsd("deepseek", { cacheHitTokens: 40000, cacheMissTokens: 200, completionTokens: 220 });
+    const usd = estimateUsd("deepseek", {
+      cacheHitTokens: 40000,
+      cacheMissTokens: 200,
+      completionTokens: 220,
+    });
     expect(usd).toBeLessThan(0.01);
   });
 
@@ -134,7 +171,9 @@ describe("estimateUsd", () => {
   });
 
   it("is zero for zero tokens", () => {
-    expect(estimateUsd("deepseek", { cacheHitTokens: 0, cacheMissTokens: 0, completionTokens: 0 })).toBe(0);
+    expect(
+      estimateUsd("deepseek", { cacheHitTokens: 0, cacheMissTokens: 0, completionTokens: 0 }),
+    ).toBe(0);
   });
 });
 
@@ -146,14 +185,25 @@ describe("e-mail templates", () => {
   });
 
   it("renders the owner message with the session id for traceability", () => {
-    const body = messageTemplate({ name: "Dana", email: "dana@example.com", body: "Hi", sessionId: "s1" });
+    const body = messageTemplate({
+      name: "Dana",
+      email: "dana@example.com",
+      body: "Hi",
+      sessionId: "s1",
+    });
     expect(body).toContain("Dana");
     expect(body).toContain("dana@example.com");
     expect(body).toContain("s1");
   });
 
   it("renders a lead with placeholders for the optional fields", () => {
-    const body = leadTemplate({ name: "Dana", company: null, email: "d@e.com", note: null, sessionId: "s1" });
+    const body = leadTemplate({
+      name: "Dana",
+      company: null,
+      email: "d@e.com",
+      note: null,
+      sessionId: "s1",
+    });
     expect(body).toContain("Company: -");
     expect(body).toContain("Note:    -");
   });
@@ -164,7 +214,13 @@ describe("toChatMessages", () => {
     expect(
       toChatMessages([
         { role: "system", content: "s" },
-        { role: "user", content: [{ type: "text", text: "hello " }, { type: "text", text: "there" }] },
+        {
+          role: "user",
+          content: [
+            { type: "text", text: "hello " },
+            { type: "text", text: "there" },
+          ],
+        },
       ]),
     ).toEqual([
       { role: "system", content: "s" },
@@ -178,7 +234,12 @@ describe("toChatMessages", () => {
         role: "assistant",
         content: [
           { type: "text", text: "one sec" },
-          { type: "tool-call", toolCallId: "c1", toolName: "show_section", input: { section: "cv" } },
+          {
+            type: "tool-call",
+            toolCallId: "c1",
+            toolName: "show_section",
+            input: { section: "cv" },
+          },
         ],
       },
     ]);
@@ -186,7 +247,11 @@ describe("toChatMessages", () => {
       role: "assistant",
       content: "one sec",
       tool_calls: [
-        { id: "c1", type: "function", function: { name: "show_section", arguments: '{"section":"cv"}' } },
+        {
+          id: "c1",
+          type: "function",
+          function: { name: "show_section", arguments: '{"section":"cv"}' },
+        },
       ],
     });
   });
@@ -196,8 +261,18 @@ describe("toChatMessages", () => {
       {
         role: "tool",
         content: [
-          { type: "tool-result", toolCallId: "c1", toolName: "a", output: { type: "text", value: "ok" } },
-          { type: "tool-result", toolCallId: "c2", toolName: "b", output: { type: "text", value: "ok" } },
+          {
+            type: "tool-result",
+            toolCallId: "c1",
+            toolName: "a",
+            output: { type: "text", value: "ok" },
+          },
+          {
+            type: "tool-result",
+            toolCallId: "c2",
+            toolName: "b",
+            output: { type: "text", value: "ok" },
+          },
         ],
       },
     ]);

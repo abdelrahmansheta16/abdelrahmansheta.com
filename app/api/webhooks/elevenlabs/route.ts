@@ -14,7 +14,12 @@
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { dbOrNull } from "@/app/api/_lib/db";
 import { settleVoiceSession } from "@/lib/db/budgets";
-import { getSessionByConversationId, insertSpendEvent, insertTurn, updateSessionFlags } from "@/lib/db/queries";
+import {
+  getSessionByConversationId,
+  insertSpendEvent,
+  insertTurn,
+  updateSessionFlags,
+} from "@/lib/db/queries";
 import { guard } from "@/app/api/_lib/brain";
 import { fail, json } from "@/app/api/_lib/http";
 

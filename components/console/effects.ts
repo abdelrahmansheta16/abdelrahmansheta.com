@@ -48,7 +48,11 @@ export function reduceToolCall(name: string, input: unknown): ToolOutcome {
   switch (name) {
     case "show_section": {
       const { section } = args as { section: string };
-      return { effects: [{ type: "scroll", elementId: section }], output: `showing ${section}`, ok: true };
+      return {
+        effects: [{ type: "scroll", elementId: section }],
+        output: `showing ${section}`,
+        ok: true,
+      };
     }
     case "show_project": {
       const { slug } = args as { slug: string };
@@ -63,28 +67,60 @@ export function reduceToolCall(name: string, input: unknown): ToolOutcome {
     }
     case "highlight_proof_point": {
       const { id } = args as { id: string };
-      return { effects: [{ type: "highlight", proofId: id }], output: `highlighted ${id}`, ok: true };
+      return {
+        effects: [{ type: "highlight", proofId: id }],
+        output: `highlighted ${id}`,
+        ok: true,
+      };
     }
     case "show_availability":
-      return { effects: [{ type: "card", card: { kind: "availability" } }], output: "showing availability", ok: true };
+      return {
+        effects: [{ type: "card", card: { kind: "availability" } }],
+        output: "showing availability",
+        ok: true,
+      };
     case "switch_language": {
       const { locale } = args as { locale: Locale };
       return { effects: [{ type: "locale", locale }], output: `locale set to ${locale}`, ok: true };
     }
     case "open_book_call":
-      return { effects: [{ type: "card", card: { kind: "book_call" } }], output: "booking card open", ok: true };
+      return {
+        effects: [{ type: "card", card: { kind: "book_call" } }],
+        output: "booking card open",
+        ok: true,
+      };
     case "open_cv_download":
-      return { effects: [{ type: "card", card: { kind: "cv" } }], output: "cv card open", ok: true };
+      return {
+        effects: [{ type: "card", card: { kind: "cv" } }],
+        output: "cv card open",
+        ok: true,
+      };
     case "open_leave_message":
-      return { effects: [{ type: "card", card: { kind: "message" } }], output: "message form open", ok: true };
+      return {
+        effects: [{ type: "card", card: { kind: "message" } }],
+        output: "message form open",
+        ok: true,
+      };
     case "open_email_summary":
-      return { effects: [{ type: "card", card: { kind: "summary" } }], output: "summary card open", ok: true };
+      return {
+        effects: [{ type: "card", card: { kind: "summary" } }],
+        output: "summary card open",
+        ok: true,
+      };
     case "offer_lead_capture": {
       const { reason } = args as { reason: string };
-      return { effects: [{ type: "card", card: { kind: "lead", reason } }], output: "lead card offered", ok: true };
+      return {
+        effects: [{ type: "card", card: { kind: "lead", reason } }],
+        output: "lead card offered",
+        ok: true,
+      };
     }
     case "show_contact":
-      return { effects: [{ type: "card", card: { kind: "contact" } }], output: "contact card open", ok: true };
+      return {
+        effects: [{ type: "card", card: { kind: "contact" } }],
+        output: "contact card open",
+        ok: true,
+      };
     default:
       return fail("unknown_tool");
   }
@@ -104,12 +140,17 @@ export function applyEffect(effect: ConsoleEffect, onLocale: (locale: Locale) =>
   if (typeof document === "undefined") return;
   switch (effect.type) {
     case "scroll": {
-      document.getElementById(effect.elementId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document
+        .getElementById(effect.elementId)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     case "highlight": {
       for (const el of document.querySelectorAll("[data-proof-id]")) {
-        el.classList.toggle("console-proof-highlight", el.getAttribute("data-proof-id") === effect.proofId);
+        el.classList.toggle(
+          "console-proof-highlight",
+          el.getAttribute("data-proof-id") === effect.proofId,
+        );
       }
       document.querySelector(`[data-proof-id="${CSS.escape(effect.proofId)}"]`)?.scrollIntoView({
         behavior: "smooth",

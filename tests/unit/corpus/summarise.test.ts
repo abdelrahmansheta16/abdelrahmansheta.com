@@ -89,7 +89,10 @@ describe("summariseBody", () => {
   });
 
   it("caps the number of bullets", () => {
-    const many = Array.from({ length: 9 }, (_, i) => `## Section ${String(i)}\n\nSentence ${String(i)} here and it runs on.\n`).join("\n");
+    const many = Array.from(
+      { length: 9 },
+      (_, i) => `## Section ${String(i)}\n\nSentence ${String(i)} here and it runs on.\n`,
+    ).join("\n");
     expect(summariseBody(many).highlights).toHaveLength(4);
     expect(summariseBody(many, 2).highlights).toHaveLength(2);
   });
@@ -109,7 +112,9 @@ describe("summariseBody — against the real compiled corpus", () => {
         expect(project.summary.highlights, `${project.slug} must derive nothing`).toEqual([]);
         expect(project.summary.lead).toBe("");
       } else {
-        expect(project.summary.highlights.length, `${project.slug} needs bullets`).toBeGreaterThan(0);
+        expect(project.summary.highlights.length, `${project.slug} needs bullets`).toBeGreaterThan(
+          0,
+        );
       }
     }
   });

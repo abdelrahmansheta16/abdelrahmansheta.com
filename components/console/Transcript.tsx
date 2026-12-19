@@ -49,9 +49,15 @@ export default function Transcript({
             key={message.id}
             lang={turnLocale}
             dir={dirFor(turnLocale)}
-            className={turnLocale === "ar" ? "font-[family-name:var(--font-arabic,inherit)] leading-[1.8]" : ""}
+            className={
+              turnLocale === "ar"
+                ? "font-[family-name:var(--font-arabic,inherit)] leading-[1.8]"
+                : ""
+            }
           >
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wide opacity-50">{speaker}</p>
+            <p className="mb-1 text-xs font-semibold uppercase tracking-wide opacity-50">
+              {speaker}
+            </p>
             <div className="space-y-2">
               {message.parts.map((part, index) => {
                 if (part.type === "text") {

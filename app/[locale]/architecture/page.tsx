@@ -45,7 +45,9 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
       <main id="content" className="flex-1">
         <article className="relative isolate mx-auto max-w-3xl overflow-hidden px-5 py-14">
           <ProseMesh />
-          <h1 className="grad-text text-3xl font-semibold tracking-tight sm:text-4xl">{t("title")}</h1>
+          <h1 className="grad-text text-3xl font-semibold tracking-tight sm:text-4xl">
+            {t("title")}
+          </h1>
           <p className="mt-3 text-muted">{t("lede")}</p>
 
           <section className="mt-10">
@@ -57,7 +59,10 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
             <h2 className="text-lg font-medium">{t("flowTitle")}</h2>
             <ol className="mt-4 space-y-3">
               {FLOW.map((key, i) => (
-                <li key={key} className="flex gap-3 rounded-lg border border-border bg-bg-raised p-4">
+                <li
+                  key={key}
+                  className="flex gap-3 rounded-lg border border-border bg-bg-raised p-4"
+                >
                   <span className="num shrink-0 text-sm font-semibold text-accent">{i + 1}</span>
                   <span className="text-sm text-muted">{t(`flow.${key}`)}</span>
                 </li>
@@ -99,9 +104,13 @@ export default async function ArchitecturePage({ params }: PageProps<"/[locale]/
             <dl className="mt-4 grid gap-3 sm:grid-cols-2">
               {NUMBERS.map((key) => (
                 <div key={key} className="rounded-lg border border-border bg-bg-raised p-4">
-                  <dt className="text-xs uppercase tracking-wide text-muted">{t(`numbers.${key}`)}</dt>
+                  <dt className="text-xs uppercase tracking-wide text-muted">
+                    {t(`numbers.${key}`)}
+                  </dt>
                   {/* Placeholder until the metrics endpoint is wired. */}
-                  <dd className="num mt-1 text-2xl font-semibold text-accent">{t("placeholder")}</dd>
+                  <dd className="num mt-1 text-2xl font-semibold text-accent">
+                    {t("placeholder")}
+                  </dd>
                 </div>
               ))}
             </dl>

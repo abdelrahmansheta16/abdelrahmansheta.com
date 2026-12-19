@@ -49,10 +49,19 @@ export default function LeadCard({ locale, reason }: { locale: Locale; reason?: 
         }}
       >
         <CardField label={t("yourName", locale)}>
-          <input className={inputClass} required value={name} onChange={(e) => setName(e.target.value)} />
+          <input
+            className={inputClass}
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          />
         </CardField>
         <CardField label={`${t("yourCompany", locale)} (${t("optional", locale)})`}>
-          <input className={inputClass} value={company} onChange={(e) => setCompany(e.target.value)} />
+          <input
+            className={inputClass}
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          />
         </CardField>
         <CardField label={t("yourEmail", locale)}>
           <input

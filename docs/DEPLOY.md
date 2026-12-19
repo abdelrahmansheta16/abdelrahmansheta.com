@@ -30,18 +30,18 @@ accepts a whole `.env` block pasted at once.
 your `.env.local`, generates the four secrets fresh, fills in the values that are already known, and
 leaves exactly two blanks for you.
 
-| Variable | Notes |
-|---|---|
-| `CORPUS_REPO_TOKEN` | from step 1 — the build fails without it, by design |
-| `SUPABASE_SERVICE_ROLE_KEY` | the **secret** key, not a publishable one — see step 3 |
-| `SUPABASE_URL` | `https://zpppersjjcoefcemidmw.supabase.co` |
-| `LLM_PRIMARY_API_KEY` / `_BASE_URL` / `_MODEL` | DeepSeek V4 Flash on Alibaba Model Studio (Singapore) |
-| `LLM_FALLBACK_API_KEY` / `_BASE_URL` / `_MODEL` | Qwen, same account and key |
+| Variable                                                                     | Notes                                                     |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------- |
+| `CORPUS_REPO_TOKEN`                                                          | from step 1 — the build fails without it, by design       |
+| `SUPABASE_SERVICE_ROLE_KEY`                                                  | the **secret** key, not a publishable one — see step 3    |
+| `SUPABASE_URL`                                                               | `https://zpppersjjcoefcemidmw.supabase.co`                |
+| `LLM_PRIMARY_API_KEY` / `_BASE_URL` / `_MODEL`                               | DeepSeek V4 Flash on Alibaba Model Studio (Singapore)     |
+| `LLM_FALLBACK_API_KEY` / `_BASE_URL` / `_MODEL`                              | Qwen, same account and key                                |
 | `VISITOR_COOKIE_SECRET`, `IP_HASH_SALT`, `CRON_SECRET`, `LLM_ADAPTER_SECRET` | `openssl rand -hex 24` each — do not reuse the local ones |
-| `OWNER_EMAIL` | where "leave a message" is delivered |
-| `NEXT_PUBLIC_VOICE_ENABLED` | `0` until the voice clone is done |
+| `OWNER_EMAIL`                                                                | where "leave a message" is delivered                      |
+| `NEXT_PUBLIC_VOICE_ENABLED`                                                  | `0` until the voice clone is done                         |
 
-Optional: `RESEND_API_KEY` and `RESEND_FROM`. Without them a visitor's message is still *stored*, it
+Optional: `RESEND_API_KEY` and `RESEND_FROM`. Without them a visitor's message is still _stored_, it
 just is not mailed to you, and the daily digest is skipped. Nothing errors.
 
 **Do not set these on Vercel**, whatever `.env.example` suggests:
